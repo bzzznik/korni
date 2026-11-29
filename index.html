@@ -326,6 +326,11 @@ html.intro-b.intro-bk .logo .p::before,html.intro-b.intro-bk .logo .p::after{opa
 </style>
 </head>
 <body>
+<script>
+/* при обновлении страницы — всегда с начала (кроме ссылок на раздел #...) */
+(function(){if(location.hash)return;try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);
+  addEventListener('load',()=>{if(!location.hash)scrollTo(0,0)});addEventListener('pageshow',e=>{if(e.persisted&&!location.hash)scrollTo(0,0)})})();
+</script>
 <div id="intro" hidden><canvas></canvas><div class="il">KORNI.TLV</div></div>
 <script>
 /* заставка «Корень»: пучок волос влетает и выводит знак √ над логотипом, держится и осыпается */
