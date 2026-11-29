@@ -295,7 +295,7 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
 .mapbtns{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;gap:10px;flex-wrap:wrap}.mapbtns .maproute{position:static}
 .btn.waze{background:#33ccff;border-color:#33ccff;color:#0b1a24}.btn.waze:hover{background:#6bdcff}
 #intro{position:fixed;inset:0;z-index:300;background:#1a0f00;pointer-events:none}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 #intro .il{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:#f5f1ea;font:400 clamp(56px,11vw,150px)/1 var(--f);letter-spacing:.04em;opacity:0;transform:scale(.96);transition:opacity .45s,transform .9s cubic-bezier(.2,.7,.2,1),letter-spacing .9s}
 #intro .il small{font-size:.3em;color:var(--pink);letter-spacing:.12em}
 #intro.lg .il{opacity:1;transform:scale(1);letter-spacing:.08em}
@@ -306,9 +306,9 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
 </style>
 </head>
 <body>
-<div id="intro" hidden><canvas></canvas><div class="il">KORNI.TLV<small>[ hair design ]</small></div></div>
+<div id="intro" hidden><canvas></canvas><div class="il">KORNI.TLV<small>hair design</small></div></div>
 <script>
-/* заставка «взмах волос»: локоны пролетают через экран с запаздыванием кончиков (как в замедленной съёмке), за ними логотип */
+/* заставка «Корень»: пучок волос влетает и выводит знак √ над логотипом, держится и осыпается */
 (function(){
   const q=location.search,force=/[?&]intro=1/.test(q),K='korni_intro';
   let seen=false;try{seen=!!localStorage.getItem(K)}catch(e){}
@@ -317,38 +317,47 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
   try{localStorage.setItem(K,'1')}catch(e){}
   const el=document.getElementById('intro');el.hidden=false;document.documentElement.style.overflow='hidden';
   const cv=el.querySelector('canvas'),cx=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,1.5);
-  const W=innerWidth,H=innerHeight,M=Math.hypot(W,H);cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
-  const R=Math.PI/180,C=['215,165,227','236,214,240','245,228,205','196,140,84'];
-  /* «голова» за левым нижним углом; корни локонов — по дуге */
-  const HX=-W*.2,HY=H*1.42,HR=Math.min(W,H)*.42;
-  const NL=Math.round(Math.min(70,26+W/30)),L=[];
-  for(let i=0;i<NL;i++){const u=i/(NL-1);
-    L.push({ra:(195+u*110)*R,off:(-30+u*55+(Math.random()-.5)*10)*R,len:M*(.55+Math.random()*.45),lag:.42+Math.random()*.3,
-      cph:Math.random()*6.28,cur:(25+Math.random()*45)*R*(Math.random()<.5?-1:1),hook:(40+Math.random()*80)*R*(Math.random()<.5?-1:1),
-      n:4+Math.floor(Math.random()*5),sp:3+Math.random()*7,c:C[Math.random()<.55?0:Math.floor(Math.random()*4)],a:.22+Math.random()*.35,fly:Math.random()<.25})}
-  /* угол взмаха во времени (градусы; 0 — вправо, -90 — вверх) */
-  const KF=[[0,70],[.55,-50],[1.1,-88],[1.7,-30],[2.35,35],[2.95,70]];
-  function A(t){if(t<=KF[0][0])return KF[0][1]*R;for(let i=1;i<KF.length;i++){const[t1,v1]=KF[i],[t0,v0]=KF[i-1];if(t<=t1){let k=(t-t0)/(t1-t0);k=k*k*(3-2*k);return(v0+(v1-v0)*k)*R}}return KF[KF.length-1][1]*R}
-  const HEAD=t=>{const k=Math.min(1,Math.max(0,t/2.4)),e=k*k*(3-2*k);return[HX+e*W*.18,HY-e*H*.06,(-15+e*55)*R]};
-  const SEG=26,T0=performance.now(),END=3.05,FZ=(q.match(/[?&]introt=([\d.]+)/)||[])[1];
-  function f(now){const t=FZ?+FZ:(now-T0)/1000+.38;cx.clearRect(0,0,W,H);const[hx,hy,hr]=HEAD(t);
-    const fade=Math.min(1,Math.max(0,(t-2.3)/.7));
-    for(const l of L){const ra=l.ra+hr,rx=hx+Math.cos(ra)*HR,ry=hy+Math.sin(ra)*HR;
-      /* средняя линия локона: угол в каждой точке берётся из прошлого — кончики запаздывают и хлещут */
-      const P=[[rx,ry]];let x=rx,y=ry;const ds=l.len/SEG;
-      for(let j=1;j<=SEG;j++){const s=j/SEG,ang=A(t-s*l.lag)+l.off*(1-.4*s)+l.cur*Math.pow(s,2.2)*Math.sin(t*1.7+l.cph+s*3)+l.hook*Math.pow(s,7);
-        x+=Math.cos(ang)*ds;y+=Math.sin(ang)*ds;P.push([x,y])}
-      /* пряди локона: у корня шире, к кончику сходятся; отдельные «вылетающие» волоски */
-      cx.strokeStyle=`rgba(${l.c},${l.a*(1-fade)})`;
-      for(let k=0;k<l.n;k++){const o=(k/(l.n-1||1)-.5)*l.sp*2,fl=l.fly&&k===0;cx.lineWidth=fl?.5:.7+(k%3===0?.5:0);cx.beginPath();
-        for(let j=0;j<=SEG;j++){const s=j/SEG,[px,py]=P[j],[qx,qy]=P[Math.min(SEG,j+1)],[bx,by]=P[Math.max(0,j-1)],dx=qx-bx,dy=qy-by,dl=Math.hypot(dx,dy)||1,
-          w=o*(1-.85*s)+(fl?Math.sin(s*9+t*3+k)*18*s*s:0);const X=px-dy/dl*w,Y=py+dx/dl*w;j?cx.lineTo(X,Y):cx.moveTo(X,Y)}
-        cx.stroke()}}
-    if(t>.75&&!el.classList.contains('lg'))el.classList.add('lg');
-    if(t>1.95&&!el.classList.contains('out'))el.classList.add('out');
-    el.style.background=`rgba(26,15,0,${1-Math.min(1,Math.max(0,(t-2.2)/.75))})`;
-    if(FZ)return;if(t<END)requestAnimationFrame(f);else{el.remove();document.documentElement.style.overflow=''}}
-  requestAnimationFrame(f);
+  const W=innerWidth,H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+  let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  /* габариты логотипа (только слово KORNI.TLV) */
+  const il=el.querySelector('.il'),tn=il.firstChild,rg=document.createRange();rg.selectNodeContents(tn);let bx=rg.getBoundingClientRect();
+  if(!bx.width)bx={left:W*.3,right:W*.7,top:H*.42,bottom:H*.55,width:W*.4,height:H*.13};
+  const lw=bx.right-bx.left,lh=bx.bottom-bx.top,mx=(bx.left+bx.right)/2,my=(bx.top+bx.bottom)/2;
+  /* опорные точки знака √: вход из-за края → засечка → низ галочки → вверх → черта над словом */
+  const top=bx.top-lh*.34,Ax=bx.left-lh*1.05,Ay=my+lh*.12,Bx=Ax+lh*.36,By=bx.bottom+lh*.3,Cx=bx.left-lh*.3;
+  /* опорные точки знака √: подлёт слева → засечка → низ галочки → вверх → черта над словом */
+  const KP=[[-W*.06,Ay+lh*.9],[Ax-lh*1.1,Ay+lh*.5],[Ax-lh*.32,Ay-lh*.02],[Ax,Ay-lh*.16],[Bx,By],[Cx,top],[bx.right+lh*.12,top]];
+  /* отрезки со скруглёнными углами (радиус небольшой — знак остаётся острым, но волос гнётся мягко) */
+  const PL=[];const RAD=[0,lh*.5,lh*.12,lh*.1,lh*.1,lh*.12,0];
+  for(let i=0;i<KP.length-1;i++){const p=KP[i],q=KP[i+1],dx=q[0]-p[0],dy=q[1]-p[1],dl=Math.hypot(dx,dy),ux=dx/dl,uy=dy/dl,r0=Math.min(RAD[i],dl*.4),r1=Math.min(RAD[i+1],dl*.4);
+    const sx=p[0]+ux*r0,sy=p[1]+uy*r0,ex=q[0]-ux*r1,ey=q[1]-uy*r1;for(let k=0;k<=20;k++)PL.push([sx+(ex-sx)*k/20,sy+(ey-sy)*k/20]);
+    if(i<KP.length-2){const nq=KP[i+2],ndx=nq[0]-q[0],ndy=nq[1]-q[1],nl=Math.hypot(ndx,ndy),r2=Math.min(RAD[i+1],nl*.4),tx=q[0]+ndx/nl*r2,ty=q[1]+ndy/nl*r2;
+      for(let k=1;k<10;k++){const u=k/10,a1=(1-u)*(1-u),b1=2*(1-u)*u,c1=u*u;PL.push([a1*ex+b1*q[0]+c1*tx,a1*ey+b1*q[1]+c1*ty])}}}
+  const CL=[0];for(let i=1;i<PL.length;i++)CL.push(CL[i-1]+Math.hypot(PL[i][0]-PL[i-1][0],PL[i][1]-PL[i-1][1]));const LT=CL[CL.length-1];
+  function at(d){d=Math.max(0,Math.min(LT,d));let lo=0,hi=CL.length-1;while(hi-lo>1){const m=(lo+hi)>>1;CL[m]<d?lo=m:hi=m}
+    const k=(d-CL[lo])/((CL[hi]-CL[lo])||1),x=PL[lo][0]+(PL[hi][0]-PL[lo][0])*k,y=PL[lo][1]+(PL[hi][1]-PL[lo][1])*k,tx=PL[hi][0]-PL[lo][0],ty=PL[hi][1]-PL[lo][1],tl=Math.hypot(tx,ty)||1;return[x,y,-ty/tl,tx/tl]}
+  const COL=['215,165,227','236,214,240','245,228,205','196,140,84'],TH=Math.max(6,lh*.2),NS=Math.round(Math.min(260,120+W/9)),S=[];
+  const gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
+  for(let i=0;i<NS;i++){S.push({o:gs()*TH,lag:Math.pow(rnd(),2.2)*lh*2.4,c:COL[rnd()<.55?0:Math.floor(rnd()*4)],a:.07+rnd()*.24,ph:rnd()*6.28,fq:.6+rnd()*2.2,am:1+rnd()*6,
+    fly:rnd()<.22,fx:(rnd()-.3)*W*.25,fy:.6+rnd()*.9,tail:rnd()*LT*.12,lw:rnd()<.15?1.1:.55})}
+  const DRAW0=.15,DRAW=1.55,REL=2.55,END=3.6;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  function frame(t){cx.clearRect(0,0,W,H);
+    const lead=LT*ease(Math.min(1,Math.max(0,(t-DRAW0)/DRAW))),rel=Math.max(0,t-REL),fade=Math.min(1,rel/.9),paths={};
+    for(const s of S){const front=lead-s.lag;if(front<=s.tail)continue;const key=s.c+'|'+s.a+'|'+s.lw,pa=paths[key]||(paths[key]=new Path2D());
+      const n=Math.max(4,Math.ceil((front-s.tail)/7));let first=true;
+      for(let i=0;i<=n;i++){const d=s.tail+(front-s.tail)*i/n,[x,y,nx,ny]=at(d),edge=Math.max(0,1-(front-d)/(lh*.9)),
+          w=s.o*(1+.9*edge)+Math.sin(d*.01*s.fq+t*1.8+s.ph)*s.am*(1+edge*3)+(s.fly?Math.sin(d*.025+t*2.6+s.ph)*(edge*lh*.55+lh*.06):0);
+        let X=x+nx*w,Y=y+ny*w;
+        if(rel>0){const k=d/LT,g=rel*rel*H*.55*s.fy*(.4+k);X+=s.fx*rel*(.3+k)+Math.sin(rel*3+d*.02+s.ph)*14*rel;Y+=g}
+        if(first){pa.moveTo(X,Y);first=false}else pa.lineTo(X,Y)}}
+    for(const k in paths){const[c,a,lw]=k.split('|');cx.lineWidth=+lw;cx.strokeStyle=`rgba(${c},${a*(1-fade)})`;cx.stroke(paths[k])}
+    if(t>DRAW0+DRAW*.72&&!el.classList.contains('lg'))el.classList.add('lg');
+    if(t>REL+.25&&!el.classList.contains('out'))el.classList.add('out');
+    el.style.background=`rgba(26,15,0,${1-Math.min(1,Math.max(0,(t-REL-.35)/.7))})`}
+  const T0=performance.now(),FZ=(q.match(/[?&]introt=([\d.]+)/)||[])[1];
+  function f(now){const t=FZ?+FZ:(now-T0)/1000;frame(t);if(FZ)return;if(t<END)requestAnimationFrame(f);else{el.remove();document.documentElement.style.overflow=''}}
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>requestAnimationFrame(f));
 })();
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
