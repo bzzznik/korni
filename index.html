@@ -315,7 +315,7 @@ html.intro-rev .hcard{transition-delay:.15s}html.intro-rev header{transition-del
 (function(){
   const q=location.search,force=/[?&]intro=1/.test(q),K='korni_intro';
   let seen=false;try{seen=!!localStorage.getItem(K)}catch(e){}
-  const AUTO=false; /* включить для всех: true */
+  const AUTO=true; /* включить для всех: true */
   if(!force&&(!AUTO||seen||matchMedia('(prefers-reduced-motion: reduce)').matches))return;
   try{localStorage.setItem(K,'1')}catch(e){}
   const el=document.getElementById('intro');el.hidden=false;const HT=document.documentElement;HT.style.overflow='hidden';HT.classList.add('intro-on');window.KORNI_INTRO=true;
