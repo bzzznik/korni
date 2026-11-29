@@ -747,13 +747,13 @@ function drawFall(tm){
   const dt=Math.min(.033,(tm-(drawFall.t||tm))/1000);drawFall.t=tm;
   if(!pieces.length){if(drawFall.dirty){fx.clearRect(0,0,FW,FH);drawFall.dirty=false}fallPts=0;return}
   fx.clearRect(0,0,FW,FH);drawFall.dirty=true;
-  const sv=scrollY-(drawFall.sy??scrollY);drawFall.sy=scrollY,G=300*dt*dt,tt=tm/1000;
+  const sv=scrollY-(drawFall.sy??scrollY);drawFall.sy=scrollY;const GV=300*dt*dt,tt=tm/1000;
   const paths={};
   for(let i=pieces.length-1;i>=0;i--){const q=pieces[i],P=q.P,n=P.length;
     const age=1-q.life;
     for(let j=0;j<n;j++){const u=j/(n-1),p=P[j],dr=.955-.02*u,vx=(p[0]-p[2])*dr,vy=(p[1]-p[3])*(dr-.01),
         tx=(Math.sin(tt*1.9+q.ph+j*.9)*260+Math.sin(tt*.7+q.ph*2)*120)*q.lift*(.4+age),ty=Math.cos(tt*1.4+q.ph*1.7+j*.7)*110*q.lift-(u*u)*140*q.lift;
-      const sh=-sv*.35;p[2]=p[0];p[3]=p[1]+sh;p[0]+=vx+tx*dt*dt;p[1]+=vy+G*q.gm+ty*dt*dt+sh}
+      const sh=-sv*.35;p[2]=p[0];p[3]=p[1]+sh;p[0]+=vx+tx*dt*dt;p[1]+=vy+GV*q.gm+ty*dt*dt+sh}
     for(let it=0;it<2;it++)for(let j=0;j<n-1;j++){const A=P[j],B=P[j+1],dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy)||1,e=(d-q.sg)/d*.5;A[0]+=dx*e;A[1]+=dy*e;B[0]-=dx*e;B[1]-=dy*e}
     for(let j=1;j<n-1;j++){const A=P[j-1],B=P[j],C=P[j+1];B[0]+=((A[0]+C[0])/2-B[0])*.08;B[1]+=((A[1]+C[1])/2-B[1])*.08}
     q.life-=dt*.27;
@@ -930,7 +930,7 @@ function renderHours(){const c=S.contacts||{},w=c.week;const box=$('#wk');if(!bo
   const pk=tr(c.parking);$('#parkRow').hidden=!pk;$('#park').textContent=pk||'';}
 setInterval(()=>{if(S.contacts)renderHours()},60000);
 const load=f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
-Promise.all([load('site'),load('gallery'),load('products'),load('beforeafter'),load('team'),load('services'),load('contacts'),load('settings')]).then(([s,g,p,b,tm,sv,ct,st])=>{
+Promise.all([Promise.resolve(null),load('gallery'),load('products'),load('beforeafter'),load('team'),load('services'),load('contacts'),load('settings')]).then(([s,g,p,b,tm,sv,ct,st])=>{
   BA=Array.isArray(b)?b:[];
   S=Object.assign({},s||{},tm||{},st||{});if(Array.isArray(sv))S.services=sv;if(ct&&typeof ct==='object')S.contacts=ct;G=(g||[]).filter(x=>x&&x.image);P=(p||[]).filter(x=>x&&tr(x.name)).map(x=>({...x,price:Math.max(0,Number(x.price)||0),category:['color','care','style'].includes(x.category)?x.category:'care'}));
   S.services=(S.services||[]).map(x=>({...x,price:Math.max(0,Number(x.price)||0)}));
