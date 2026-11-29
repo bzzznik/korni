@@ -308,7 +308,7 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
 <body>
 <div id="intro" hidden><canvas></canvas><div class="il">KORNI.TLV<small>[ hair design ]</small></div></div>
 <script>
-/* заставка: пряди вырастают, логотип, пряди расходятся как занавес. Только при первом заходе */
+/* заставка «взмах волос»: локоны пролетают через экран с запаздыванием кончиков (как в замедленной съёмке), за ними логотип */
 (function(){
   const q=location.search,force=/[?&]intro=1/.test(q),K='korni_intro';
   let seen=false;try{seen=!!localStorage.getItem(K)}catch(e){}
@@ -317,22 +317,37 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
   try{localStorage.setItem(K,'1')}catch(e){}
   const el=document.getElementById('intro');el.hidden=false;document.documentElement.style.overflow='hidden';
   const cv=el.querySelector('canvas'),cx=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,1.5);
-  let W=innerWidth,H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
-  const C=['215,165,227','236,214,240','245,228,205','196,140,84'],N=Math.round(Math.min(260,W/5)),S=[];
-  for(let i=0;i<N;i++){const x=(i+Math.random())/N*W*1.06-W*.03;S.push({x,len:H*(.55+Math.random()*.55),d:Math.random()*.35,ph:Math.random()*6.28,c:C[Math.random()<.6?0:Math.floor(Math.random()*4)],a:.25+Math.random()*.5,w:Math.random()<.2?1.2:.6,side:x<W/2?-1:1,k:Math.abs(x-W/2)/(W/2)})}
-  const T0=performance.now(),GROW=750,HOLD=1150,PART=1900,END=2350;
-  const ease=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  function f(now){const t=now-T0;cx.clearRect(0,0,W,H);
-    const part=eio(Math.min(1,Math.max(0,(t-HOLD)/(PART-HOLD)))),fade=Math.min(1,Math.max(0,(t-PART+250)/(END-PART+250)));
-    for(const s of S){const g=ease(Math.min(1,Math.max(0,(t/GROW)-s.d)/(1-s.d)));if(g<=0)continue;
-      const L=s.len*g;cx.strokeStyle=`rgba(${s.c},${s.a*(1-fade)})`;cx.lineWidth=s.w;cx.beginPath();cx.moveTo(s.x,-10);
-      for(let j=1;j<=16;j++){const k=j/16,y=-10+k*L,sw=Math.sin(t/700+s.ph+k*2.4)*10*k,
-        open=part*s.side*(W*.62*(1-s.k*.35))*Math.pow(k,1.35);cx.lineTo(s.x+sw+open,y)}
-      cx.stroke()}
-    if(t>GROW*.75&&!el.classList.contains('lg'))el.classList.add('lg');
-    if(t>HOLD+120&&!el.classList.contains('out'))el.classList.add('out');
-    el.style.background=`rgba(26,15,0,${1-Math.max(0,Math.min(1,(t-HOLD-150)/(PART-HOLD)))})`;
-    if(t<END)requestAnimationFrame(f);else{el.remove();document.documentElement.style.overflow=''}}
+  const W=innerWidth,H=innerHeight,M=Math.hypot(W,H);cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+  const R=Math.PI/180,C=['215,165,227','236,214,240','245,228,205','196,140,84'];
+  /* «голова» за левым нижним углом; корни локонов — по дуге */
+  const HX=-W*.2,HY=H*1.42,HR=Math.min(W,H)*.42;
+  const NL=Math.round(Math.min(70,26+W/30)),L=[];
+  for(let i=0;i<NL;i++){const u=i/(NL-1);
+    L.push({ra:(195+u*110)*R,off:(-30+u*55+(Math.random()-.5)*10)*R,len:M*(.55+Math.random()*.45),lag:.42+Math.random()*.3,
+      cph:Math.random()*6.28,cur:(25+Math.random()*45)*R*(Math.random()<.5?-1:1),hook:(40+Math.random()*80)*R*(Math.random()<.5?-1:1),
+      n:4+Math.floor(Math.random()*5),sp:3+Math.random()*7,c:C[Math.random()<.55?0:Math.floor(Math.random()*4)],a:.22+Math.random()*.35,fly:Math.random()<.25})}
+  /* угол взмаха во времени (градусы; 0 — вправо, -90 — вверх) */
+  const KF=[[0,70],[.55,-50],[1.1,-88],[1.7,-30],[2.35,35],[2.95,70]];
+  function A(t){if(t<=KF[0][0])return KF[0][1]*R;for(let i=1;i<KF.length;i++){const[t1,v1]=KF[i],[t0,v0]=KF[i-1];if(t<=t1){let k=(t-t0)/(t1-t0);k=k*k*(3-2*k);return(v0+(v1-v0)*k)*R}}return KF[KF.length-1][1]*R}
+  const HEAD=t=>{const k=Math.min(1,Math.max(0,t/2.4)),e=k*k*(3-2*k);return[HX+e*W*.18,HY-e*H*.06,(-15+e*55)*R]};
+  const SEG=26,T0=performance.now(),END=3.05,FZ=(q.match(/[?&]introt=([\d.]+)/)||[])[1];
+  function f(now){const t=FZ?+FZ:(now-T0)/1000+.38;cx.clearRect(0,0,W,H);const[hx,hy,hr]=HEAD(t);
+    const fade=Math.min(1,Math.max(0,(t-2.3)/.7));
+    for(const l of L){const ra=l.ra+hr,rx=hx+Math.cos(ra)*HR,ry=hy+Math.sin(ra)*HR;
+      /* средняя линия локона: угол в каждой точке берётся из прошлого — кончики запаздывают и хлещут */
+      const P=[[rx,ry]];let x=rx,y=ry;const ds=l.len/SEG;
+      for(let j=1;j<=SEG;j++){const s=j/SEG,ang=A(t-s*l.lag)+l.off*(1-.4*s)+l.cur*Math.pow(s,2.2)*Math.sin(t*1.7+l.cph+s*3)+l.hook*Math.pow(s,7);
+        x+=Math.cos(ang)*ds;y+=Math.sin(ang)*ds;P.push([x,y])}
+      /* пряди локона: у корня шире, к кончику сходятся; отдельные «вылетающие» волоски */
+      cx.strokeStyle=`rgba(${l.c},${l.a*(1-fade)})`;
+      for(let k=0;k<l.n;k++){const o=(k/(l.n-1||1)-.5)*l.sp*2,fl=l.fly&&k===0;cx.lineWidth=fl?.5:.7+(k%3===0?.5:0);cx.beginPath();
+        for(let j=0;j<=SEG;j++){const s=j/SEG,[px,py]=P[j],[qx,qy]=P[Math.min(SEG,j+1)],[bx,by]=P[Math.max(0,j-1)],dx=qx-bx,dy=qy-by,dl=Math.hypot(dx,dy)||1,
+          w=o*(1-.85*s)+(fl?Math.sin(s*9+t*3+k)*18*s*s:0);const X=px-dy/dl*w,Y=py+dx/dl*w;j?cx.lineTo(X,Y):cx.moveTo(X,Y)}
+        cx.stroke()}}
+    if(t>.75&&!el.classList.contains('lg'))el.classList.add('lg');
+    if(t>1.95&&!el.classList.contains('out'))el.classList.add('out');
+    el.style.background=`rgba(26,15,0,${1-Math.min(1,Math.max(0,(t-2.2)/.75))})`;
+    if(FZ)return;if(t<END)requestAnimationFrame(f);else{el.remove();document.documentElement.style.overflow=''}}
   requestAnimationFrame(f);
 })();
 </script>
