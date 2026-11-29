@@ -475,6 +475,31 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let S={},G=[],P=[],BA=[];const cart=new Map();let cat='all';
 
 /* ===== пряди (hero) ===== */
+/* праздничные темы: фирменный сиреневый остаётся, добавляется акцент */
+const THEMES={
+ hanukkah:{acc:['232,184,74'],mode:'tips',share:.18,fx:'glow',fxc:['255,214,120','255,186,72'],n:34},
+ newyear:{acc:['226,236,245'],mode:'tips',share:.16,fx:'snow',fxc:['255,255,255','226,236,245'],n:70},
+ valentine:{acc:['224,86,122'],mode:'tips',share:.16,fx:'hearts',fxc:['224,86,122','240,140,170'],n:16},
+ march8:{acc:['242,210,60'],mode:'tips',share:.08,fx:'mimosa',fxc:['242,210,60','250,226,110'],n:44},
+ purim:{acc:['242,92,154','79,195,247','255,213,79','129,199,132'],mode:'tips',share:.28,fx:'confetti',fxc:['242,92,154','79,195,247','255,213,79','129,199,132','215,165,227'],n:56},
+ pesach:{acc:['139,195,74'],mode:'roots',share:.2,fx:'motes',fxc:['176,220,120','139,195,74'],n:22},
+ independence:{acc:['58,123,213','240,244,250'],mode:'tips',share:.22,fx:'stars',fxc:['58,123,213','240,244,250'],n:18},
+ roshhashana:{acc:['217,164,65'],mode:'full',share:.2,fx:'glow',fxc:['240,190,90','217,164,65'],n:22},
+ birthday:{acc:['245,228,205','232,184,74'],mode:'tips',share:.16,fx:'confetti',fxc:['215,165,227','245,228,205','232,184,74','236,214,240'],n:60}};
+const HOLI=[['hanukkah','2026-12-04','2026-12-12'],['hanukkah','2027-12-24','2028-01-01'],['hanukkah','2028-12-12','2028-12-20'],['hanukkah','2029-12-01','2029-12-09'],
+ ['purim','2027-03-22','2027-03-23'],['purim','2028-03-11','2028-03-12'],['purim','2029-02-28','2029-03-01'],
+ ['pesach','2027-04-21','2027-04-29'],['pesach','2028-04-10','2028-04-18'],['pesach','2029-03-30','2029-04-07'],
+ ['independence','2027-05-11','2027-05-12'],['independence','2028-05-01','2028-05-02'],['independence','2029-04-18','2029-04-19'],
+ ['roshhashana','2027-10-01','2027-10-03'],['roshhashana','2028-09-20','2028-09-22'],['roshhashana','2029-09-09','2029-09-11']];
+const YEARLY=[['newyear','12-25','01-07'],['valentine','02-12','02-15'],['march8','03-06','03-09']];
+function pickTheme(bday){
+  try{const q=new URLSearchParams(location.search).get('theme');if(q)return THEMES[q]?q:null}catch(e){}
+  const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()),md=d.slice(5);
+  for(const [k,a,b] of HOLI)if(d>=a&&d<=b)return k;
+  if(bday&&/^\d\d-\d\d$/.test(bday)){const t=new Date(d+'T12:00:00Z'),x=new Date(d.slice(0,4)+'-'+bday+'T12:00:00Z'),df=(t-x)/864e5;if(df>=-1&&df<=1)return 'birthday'}
+  for(const [k,a,b] of YEARLY)if(a<=b?(md>=a&&md<=b):(md>=a||md<=b))return k;
+  return null}
+let THEME=pickTheme(),fxp=[];
 const cv=$('#hair'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,strands=[];const m={x:-999,y:-999,vx:0,vy:0,on:false};
 const COLS=['215,165,227','236,214,240','245,228,205','196,140,84','150,96,52'];
 function sizeHair(){DPR=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
@@ -485,13 +510,37 @@ function sizeHair(){DPR=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.
     for(let i=0;i<per;i++){const seg=18,r=Math.random();
       strands.push({x:lx+(Math.random()-.5)*W/nLocks*1.6,len:llen*(.82+Math.random()*.24),seg,ph:lph+(Math.random()-.5)*.5,amp:lamp*(.8+Math.random()*.4),curl,cph:Math.random()*6.28,
         c:r<.12?4:r<.22?2:r<.3?1:base,al:Math.random()<.15?2:Math.random()<.5?1:0,w:Math.random()<.2?1:0,
-        off:new Float32Array(seg+1),offy:new Float32Array(seg+1)});strands[strands.length-1].cut=strands[strands.length-1].len;strands[strands.length-1].th=.04+Math.random()*.5}}
+        off:new Float32Array(seg+1),offy:new Float32Array(seg+1)});strands[strands.length-1].cut=strands[strands.length-1].len;strands[strands.length-1].th=.04+Math.random()*.5;{const T0=THEMES[THEME];if(T0&&Math.random()<T0.share){const st=strands[strands.length-1];st.c=5+Math.floor(Math.random()*T0.acc.length);st.al=Math.max(1,st.al)}}}}
   lightP.x=W/2;lightP.y=H*.45;grads=[];for(let c=0;c<COLS.length;c++){grads[c]=[];for(let a=0;a<3;a++){const A=[.16,.3,.55][a],g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(${COLS[c]},${A})`);g.addColorStop(.55,`rgba(${COLS[c]},${A*.75})`);g.addColorStop(1,`rgba(${COLS[c]},0)`);grads[c][a]=g}}
+  {const T0=THEMES[THEME];COLS.length=5;if(T0)T0.acc.forEach((ac,i)=>{COLS[5+i]=ac;grads[5+i]=[];for(let a=0;a<3;a++){const A=[.3,.5,.8][a],g=cx.createLinearGradient(0,0,0,H),P='215,165,227';
+    if(T0.mode==='tips'){g.addColorStop(0,`rgba(${P},${A*.45})`);g.addColorStop(.45,`rgba(${P},${A*.4})`);g.addColorStop(.72,`rgba(${ac},${A})`);g.addColorStop(1,`rgba(${ac},${A*.15})`)}
+    else if(T0.mode==='roots'){g.addColorStop(0,`rgba(${ac},${A})`);g.addColorStop(.3,`rgba(${ac},${A*.6})`);g.addColorStop(.6,`rgba(${P},${A*.45})`);g.addColorStop(1,`rgba(${P},0)`)}
+    else{g.addColorStop(0,`rgba(${ac},${A*.8})`);g.addColorStop(.6,`rgba(${ac},${A*.7})`);g.addColorStop(1,`rgba(${ac},0)`)}
+    grads[5+i][a]=g}});
+   fxp=[];if(T0)for(let i=0;i<T0.n;i++)fxp.push(newFx(T0,true))}
 }
 let grads=[];const pieces=[];const lightP={x:0,y:0};let cutY=0,cutP=0,lastT=0;
 const fc2=$('#fall'),fx=fc2.getContext('2d');let FW=0,FH=0;
 function sizeFall(){FW=innerWidth;FH=innerHeight;fc2.width=FW*DPR;fc2.height=FH*DPR;fx.setTransform(DPR,0,0,DPR,0,0)}
 function pt(s,k,tt){const j=Math.min(s.seg,Math.round(k*s.seg));let sw=Math.sin(tt*.7+s.ph+k*2.2)*s.amp*k+Math.sin(tt*.31+s.ph*2)*8*k;if(s.curl)sw+=Math.sin(k*s.curl*9+s.cph+tt*.4)*14*k*k*k;return[s.x+sw+s.off[j],-20+k*s.len+s.offy[j]]}
+
+function newFx(T0,init){return{x:Math.random()*W,y:init?Math.random()*H:(T0.fx==='hearts'||T0.fx==='motes'?H+10:-10),r:Math.random(),ph:Math.random()*6.28,c:T0.fxc[Math.floor(Math.random()*T0.fxc.length)],
+  vy:T0.fx==='snow'?14+Math.random()*22:T0.fx==='confetti'?30+Math.random()*40:T0.fx==='hearts'?-(12+Math.random()*14):T0.fx==='motes'?-(6+Math.random()*8):T0.fx==='mimosa'?6+Math.random()*10:0,
+  y0:H*(.45+Math.random()*.45),a:Math.random()*6.28,va:(Math.random()-.5)*3}}
+function drawFx(tt,dt){const T0=THEMES[THEME];if(!T0||!fxp.length)return;
+  for(let i=0;i<fxp.length;i++){let p=fxp[i];
+    p.y+=p.vy*dt;p.x+=Math.sin(tt*.8+p.ph)*(T0.fx==='confetti'?22:8)*dt;p.a+=p.va*dt;
+    if(p.y>H+20||p.y<-30){p=fxp[i]=newFx(T0,false)}
+    const tw=.5+.5*Math.sin(tt*2.2+p.ph*3);cx.save();
+    switch(T0.fx){
+     case 'glow':{const y=p.y0+Math.sin(tt*.5+p.ph)*6,r=1.4+p.r*1.8;const g=cx.createRadialGradient(p.x,y,0,p.x,y,r*7);g.addColorStop(0,`rgba(${p.c},${.75*tw})`);g.addColorStop(1,`rgba(${p.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(p.x,y,r*7,0,6.29);cx.fill();cx.fillStyle=`rgba(255,240,200,${.9*tw})`;cx.beginPath();cx.arc(p.x,y,r*.7,0,6.29);cx.fill();break}
+     case 'snow':cx.fillStyle=`rgba(${p.c},${.35+.45*p.r})`;cx.beginPath();cx.arc(p.x,p.y,.8+p.r*2,0,6.29);cx.fill();break;
+     case 'mimosa':{const r=2+p.r*3;cx.fillStyle=`rgba(${p.c},.85)`;for(let k=0;k<5;k++){cx.beginPath();cx.arc(p.x+Math.cos(k*1.26+p.a)*r*.55,p.y+Math.sin(k*1.26+p.a)*r*.55,r*.45,0,6.29);cx.fill()}break}
+     case 'confetti':cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=`rgba(${p.c},.85)`;cx.fillRect(-3,-1.5,6,3*Math.abs(Math.cos(p.a*1.7))+.6);break;
+     case 'hearts':{const r=4+p.r*5;cx.translate(p.x,p.y);cx.fillStyle=`rgba(${p.c},${.35+.35*tw})`;cx.beginPath();cx.moveTo(0,r*.35);cx.bezierCurveTo(-r,-r*.4,-r*.5,-r*1.1,0,-r*.45);cx.bezierCurveTo(r*.5,-r*1.1,r,-r*.4,0,r*.35);cx.fill();break}
+     case 'motes':cx.fillStyle=`rgba(${p.c},${.3+.4*tw})`;cx.beginPath();cx.ellipse(p.x,p.y,2.2+p.r*2,1.2+p.r,p.a,0,6.29);cx.fill();break;
+     case 'stars':{const y=p.y0-H*.25,r=2+p.r*3.5;cx.translate(p.x,y);cx.rotate(p.a*.2);cx.strokeStyle=`rgba(${p.c},${.4+.5*tw})`;cx.lineWidth=1.1;cx.beginPath();for(let k=0;k<3;k++){const a=k*1.047;cx.moveTo(Math.cos(a)*r,Math.sin(a)*r);cx.lineTo(-Math.cos(a)*r,-Math.sin(a)*r)}cx.stroke();break}}
+    cx.restore()}}
 function drawHair(tm){
   cx.clearRect(0,0,W,H);const tt=tm/1000,dt=Math.min(.05,(tm-lastT)/1000||0);lastT=tm;const paths={};cutY=H*.74;
   for(const s of strands){
@@ -525,6 +574,7 @@ function drawHair(tm){
     P.lineTo(px,py);
   }
   for(const key in paths){const [c,al,w]=key.split('_').map(Number);cx.strokeStyle=grads[c][al];cx.lineWidth=w?1.15:.55;cx.stroke(paths[key])}
+  drawFx(tt,dt);
 
   m.vx*=.9;
 }
@@ -672,7 +722,9 @@ const load=f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>r.json()).catc
 Promise.all([load('site'),load('gallery'),load('products'),load('beforeafter')]).then(([s,g,p,b])=>{
   BA=Array.isArray(b)?b:[];
   S=s||{};G=(g||[]).filter(x=>x&&x.image);P=(p||[]).filter(x=>x&&tr(x.name)).map(x=>({...x,price:Math.max(0,Number(x.price)||0),category:['color','care','style'].includes(x.category)?x.category:'care'}));
-  S.services=(S.services||[]).map(x=>({...x,price:Math.max(0,Number(x.price)||0)}));setLang(L);
+  S.services=(S.services||[]).map(x=>({...x,price:Math.max(0,Number(x.price)||0)}));
+  {const nt=S.holidays===false&&!/[?&]theme=/.test(location.search)?null:pickTheme(String(S.birthday||'').trim());if(nt!==THEME){THEME=nt;sizeHair();if(calm)drawHair(0)}}
+  setLang(L);
 });
 }
 </script>

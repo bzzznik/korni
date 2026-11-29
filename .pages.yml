@@ -131,6 +131,13 @@ content:
   path: data/site.json
   format: json
   fields:
+  - name: holidays
+    label: 🎉 Праздничное оформление прядей (Ханука, Новый год, 8 Марта, Пурим…) — включено
+    type: boolean
+    default: true
+  - name: birthday
+    label: День рождения салона (месяц-день, например 06-15) — в этот день на сайте конфетти
+    type: string
   - name: fly_photo
     label: Большое фото «полёт сквозь KORNI» (лучше горизонтальное или крупный портрет)
     type: image
