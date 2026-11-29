@@ -341,11 +341,15 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
   const gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
   for(let i=0;i<NS;i++){S.push({o:gs()*TH,lag:Math.pow(rnd(),2.2)*lh*2.4,c:COL[rnd()<.55?0:Math.floor(rnd()*4)],a:.07+rnd()*.24,ph:rnd()*6.28,fq:.6+rnd()*2.2,am:1+rnd()*6,
     fly:rnd()<.22,fx:(rnd()-.3)*W*.25,fy:.6+rnd()*.9,tail:rnd()*LT*.12,lw:rnd()<.15?1.1:.55})}
-  const DRAW0=.15,DRAW=1.55,REL=2.35,END=3.45;
+  const DRAW0=.15,T1=.65,T2=1.85,REL=T2,END=3.05,VM=LT/((T1-DRAW0)/2+(1+.32)/2*(T2-T1)),AC=LT*2.6;
+  /* скорость пучка без остановок: разгон → лёгкое торможение у логотипа (до 32%) → снова разгон и уход вправо */
+  function LEAD(t){if(t<=DRAW0)return 0;if(t<=T1){const u=t-DRAW0;return VM*u*u/(2*(T1-DRAW0))}
+    const d1=VM*(T1-DRAW0)/2;if(t<=T2){const u=t-T1,k=(1-.32)/(T2-T1);return d1+VM*u-VM*k*u*u/2}
+    const u=t-T2;return LT+VM*.32*u+AC*u*u/2}
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   function frame(t){cx.clearRect(0,0,W,H);
-    const rel=Math.max(0,t-REL),sh=rel>0?(LT*.35*rel+LT*.55*rel*rel):0,lead=LT*ease(Math.min(1,Math.max(0,(t-DRAW0)/DRAW)))+sh,fade=Math.min(1,Math.pow(rel/.8,1.15)),paths={};
-    for(const s of S){const front=lead-s.lag,tl=s.tail+sh*(.85+.3*(s.fy-1));if(front<=tl)continue;const key=s.c+'|'+s.a+'|'+s.lw,pa=paths[key]||(paths[key]=new Path2D());
+    const rel=Math.max(0,t-REL),sh=rel>0?(LT*.8*rel+LT*.5*rel*rel)*0:0,lead=LEAD(t),fade=Math.min(1,Math.pow(rel/.8,1.15)),paths={};
+    for(const s of S){const ov=Math.max(0,lead-LT),front=lead-s.lag,tl=s.tail+ov*(.85+.3*(s.fy-1));if(front<=tl)continue;const key=s.c+'|'+s.a+'|'+s.lw,pa=paths[key]||(paths[key]=new Path2D());
       const n=Math.max(4,Math.ceil((front-tl)/7));let first=true;
       for(let i=0;i<=n;i++){const d=tl+(front-tl)*i/n,[x,y,nx,ny]=at(d),edge=Math.max(0,1-(front-d)/(lh*.9)),
           w=s.o*(1+.9*edge)+Math.sin(d*.01*s.fq+t*1.8+s.ph)*s.am*(1+edge*3)+(s.fly?Math.sin(d*.025+t*2.6+s.ph)*(edge*lh*.55+lh*.06):0);
@@ -353,9 +357,9 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
         if(rel>0){const e=Math.max(0,d-LT);X+=-ny*0;Y+=s.o*e*.006+Math.sin(rel*2.5+d*.015+s.ph)*rel*10*(s.fly?3:1)}
         if(first){pa.moveTo(X,Y);first=false}else pa.lineTo(X,Y)}}
     for(const k in paths){const[c,a,lw]=k.split('|');cx.lineWidth=+lw;cx.strokeStyle=`rgba(${c},${a*(1-fade)})`;cx.stroke(paths[k])}
-    if(t>DRAW0+DRAW*.72&&!el.classList.contains('lg'))el.classList.add('lg');
-    if(t>REL+.25&&!el.classList.contains('out'))el.classList.add('out');
-    el.style.background=`rgba(26,15,0,${1-Math.min(1,Math.max(0,(t-REL-.35)/.7))})`}
+    if(t>1.15&&!el.classList.contains('lg'))el.classList.add('lg');
+    if(t>REL+.2&&!el.classList.contains('out'))el.classList.add('out');
+    el.style.background=`rgba(26,15,0,${1-Math.min(1,Math.max(0,(t-REL-.3)/.7))})`}
   const T0=performance.now(),FZ=(q.match(/[?&]introt=([\d.]+)/)||[])[1];
   function f(now){const t=FZ?+FZ:(now-T0)/1000;frame(t);if(FZ)return;if(t<END)requestAnimationFrame(f);else{el.remove();document.documentElement.style.overflow=''}}
   (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>requestAnimationFrame(f));
