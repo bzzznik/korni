@@ -330,7 +330,7 @@ html.intro-b.intro-bk .logo .p::before,html.intro-b.intro-bk .logo .p::after{opa
 <script>
 /* заставка «Корень»: пучок волос влетает и выводит знак √ над логотипом, держится и осыпается */
 (function(){
-  const q=location.search,force=/[?&]intro=1/.test(q),K='korni_intro';
+  const q=location.search,force=/[?&]intro=1/.test(q),K='korni_intro',VB=/[?&]logo=b/.test(q)?true:/[?&]logo=a/.test(q)?false:Math.random()<.5; /* вариант скобок: А (ножницы) или Б (пряди) — случайно */
   let seen=false;try{seen=!!localStorage.getItem(K)}catch(e){}
   const AUTO=true; /* включить для всех: true */
   if(!force&&(!AUTO||seen||matchMedia('(prefers-reduced-motion: reduce)').matches))return;
@@ -418,10 +418,10 @@ html.intro-b.intro-bk .logo .p::before,html.intro-b.intro-bk .logo .p::after{opa
       if(t>DUR+.05&&!HT.classList.contains('intro-bk'))HT.classList.add('intro-bk');
       if(fo<1)requestAnimationFrame(fr);else c.remove()}
     requestAnimationFrame(fr)}
-  function finish(){if(done)return;done=true;if(/[?&]logo=b/.test(q))HT.classList.add('intro-b');HT.classList.add('intro-w');el.remove();
-    if(/[?&]logo=b/.test(q)){HT.classList.add('intro-b');hairBrackets()}else setTimeout(()=>HT.classList.add('intro-snip'),180);          /* А: щёлк ножницами · Б: скобки из прядей */
-    setTimeout(()=>{window.KORNI_DROP=performance.now()},/[?&]logo=b/.test(q)?1300:700);    /* занавес прядей */
-    setTimeout(()=>{HT.classList.add('intro-rev','logo-done');HT.classList.remove('intro-on','intro-w','intro-snip','intro-b','intro-bt','intro-bk');HT.style.overflow=''},/[?&]logo=b/.test(q)?2900:2300);
+  function finish(){if(done)return;done=true;if(VB)HT.classList.add('intro-b');HT.classList.add('intro-w');el.remove();
+    if(VB){HT.classList.add('intro-b');hairBrackets()}else setTimeout(()=>HT.classList.add('intro-snip'),180);          /* А: щёлк ножницами · Б: скобки из прядей */
+    setTimeout(()=>{window.KORNI_DROP=performance.now()},VB?1300:700);    /* занавес прядей */
+    setTimeout(()=>{HT.classList.add('intro-rev','logo-done');HT.classList.remove('intro-on','intro-w','intro-snip','intro-b','intro-bt','intro-bk');HT.style.overflow=''},VB?2900:2300);
     setTimeout(()=>HT.classList.remove('intro-rev'),4000)}
   Promise.race([document.fonts&&document.fonts.ready||Promise.resolve(),new Promise(r=>setTimeout(r,700))]).then(()=>requestAnimationFrame(f));
 })();
