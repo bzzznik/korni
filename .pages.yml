@@ -26,6 +26,40 @@ content:
   - name: caption
     label: Подпись (необязательно)
     type: string
+- name: beforeafter
+  label: 🔀 До и после
+  type: file
+  path: data/beforeafter.json
+  format: json
+  list: true
+  fields:
+  - name: before
+    label: Фото ДО (снимайте с того же места, что и ПОСЛЕ)
+    type: image
+    options:
+      path: media/ba
+      extensions: [jpg, jpeg, png, webp]
+      rename: safe
+  - name: after
+    label: Фото ПОСЛЕ
+    type: image
+    options:
+      path: media/ba
+      extensions: [jpg, jpeg, png, webp]
+      rename: safe
+  - name: caption
+    label: Подпись (например «Окрашивание AirTouch»), необязательно
+    type: object
+    fields:
+    - name: ru
+      label: Русский
+      type: string
+    - name: en
+      label: English
+      type: string
+    - name: he
+      label: עברית
+      type: string
 - name: products
   label: 🛍 Магазин
   type: file

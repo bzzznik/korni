@@ -273,6 +273,19 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
 @media(prefers-reduced-motion:reduce){#fall{display:none}*{animation:none!important;transition:none!important}.rv,.logo span,.tag,.ctas{opacity:1;transform:none}.fly{height:auto}.fly .stick{position:relative;height:70vh}.fly .full{opacity:1}.fly .mask{display:none}.fly .cap{opacity:1}}
 
 /* замок до запуска */
+/* до / после */
+#ba[hidden]{display:none}
+.ba-row{display:grid;grid-auto-flow:column;grid-auto-columns:min(440px,82vw);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.ba-row figure{margin:0;scroll-snap-align:start}
+.ba{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--card);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--x:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .bf{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba .ln{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--pink);pointer-events:none}
+.ba .kn{position:absolute;top:50%;left:var(--x);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--pink);color:#1a0f00;display:grid;place-items:center;font:600 18px/1 sans-serif;pointer-events:none;box-shadow:0 2px 12px #0006}
+.ba .tg{position:absolute;bottom:10px;padding:3px 9px;background:#1a0f00cc;color:var(--ink);font-size:14px;letter-spacing:.08em;pointer-events:none}
+.ba .tg.l{left:10px}.ba .tg.r{right:10px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-row figcaption{margin-top:10px;color:var(--muted);font-size:17px}
 </style>
 </head>
 <body>
@@ -372,6 +385,12 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
   </section>
 </section>
 
+<section class="band" id="ba" hidden><div class="wrap">
+  <h2 class="rv"><span data-t="ba_h">До / После</span> <span class="br">[ ↔ ]</span></h2>
+  <p class="lead rv" data-t="ba_lead">Потяните полоску, чтобы сравнить.</p>
+  <div class="ba-row" id="baRow"></div>
+</div></section>
+
 <section class="fly fly-s" id="fly5" aria-hidden="true">
   <div class="stick">
     <div class="team" id="mos5"></div>
@@ -439,10 +458,10 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
 {
 /* Тексты интерфейса. Всё содержимое (фото, товары, тексты о себе, контакты) — в папке data/ и редактируется через Pages CMS */
 const T={ru:{},
- en:{n_about:'About',n_svc:'Services',n_works:'Work',n_shop:'Shop',n_ct:'Contact',call:'Call',hint:'Run your cursor through the strands',fly1:'Roots are where it starts',tools:['Cut','Styling','Colour','Blow-dry'],cap4:'Cut · colour · care',cap5:'Pro care to take home',fly2:'20+ years — thousands of looks',about_h:'About us',svc_h:'Services',svc_lead:'We’ll name the exact price after a consultation — it depends on length and goal. Book by phone or WhatsApp.',works_h:'Work',trail_p:'Move your cursor or finger',more:'Show all',less:'Show less',shop_h:'Shop',shop_lead:'Professional colour and care products — the same ones we use in the studio. Build your order, it goes to us on WhatsApp, and you pick up and pay at the studio.',h1:'Choose',h1d:'Add products to the bag',h2:'Send',h2d:'The order goes to us on WhatsApp',h3:'Pick up',h3d:'Pay and collect at the studio',ct_h:'Contact',phone:'Phone',addr:'Address',hours:'Opening hours',route:'Get directions',cart:'Bag',total:'Total',yname:'Your name',send:'Send order via WhatsApp',send_note:'We’ll confirm availability. Pay and collect at the studio.',add:'Add',added:'In bag',na:'Out of stock',empty:'The bag is empty',from:'from',all:'All',color:'Colour',care:'Care',style:'Styling',wa_hi:'Hi! I’d like to order for pickup at KORNI:',wa_name:'Name',wa_tot:'Total',wa_book:'Hi! I’d like to book an appointment at KORNI.',mq:['CUT','COLOUR','CARE','KORNI.TLV']},
- he:{n_about:'אודות',n_svc:'שירותים',n_works:'עבודות',n_shop:'חנות',n_ct:'צור קשר',call:'להתקשר',hint:'העבירו את הסמן בין הקווצות',fly1:'הכל מתחיל מהשורשים',tools:['תספורת','עיצוב','צבע','פן'],cap4:'תספורת · צבע · טיפוח',cap5:'טיפוח מקצועי הביתה',fly2:'מעל 20 שנה — אלפי מראות',about_h:'אודותינו',svc_h:'שירותים',svc_lead:'את המחיר המדויק נגיד אחרי ייעוץ — הוא תלוי באורך ובמטרה. קביעת תור בטלפון או בוואטסאפ.',works_h:'עבודות',trail_p:'הזיזו את הסמן או האצבע',more:'להציג הכל',less:'להציג פחות',shop_h:'חנות',shop_lead:'מוצרים מקצועיים לצבע ולטיפוח — אותם מוצרים שאנחנו עובדים איתם בסטודיו. מרכיבים הזמנה, היא נשלחת אלינו בוואטסאפ, ואוספים ומשלמים בסטודיו.',h1:'בוחרים',h1d:'מוסיפים מוצרים לסל',h2:'שולחים',h2d:'ההזמנה נשלחת אלינו בוואטסאפ',h3:'אוספים',h3d:'תשלום ואיסוף בסטודיו',ct_h:'צור קשר',phone:'טלפון',addr:'כתובת',hours:'שעות פתיחה',route:'לנווט',cart:'סל',total:'סה״כ',yname:'השם שלך',send:'לשלוח הזמנה בוואטסאפ',send_note:'נאשר זמינות. תשלום ואיסוף בסטודיו.',add:'להוסיף',added:'בסל',na:'אזל מהמלאי',empty:'הסל ריק',from:'החל מ-',all:'הכל',color:'צבע',care:'טיפוח',style:'עיצוב',wa_hi:'שלום! אני רוצה להזמין לאיסוף ב-KORNI:',wa_name:'שם',wa_tot:'סה״כ',wa_book:'שלום! אני רוצה לקבוע תור ב-KORNI.',mq:['תספורת','צבע','טיפוח','KORNI.TLV']}};
+ en:{ba_h:'Before / After',ba_lead:'Drag the line to compare.',ba_b:'BEFORE',ba_a:'AFTER',n_about:'About',n_svc:'Services',n_works:'Work',n_shop:'Shop',n_ct:'Contact',call:'Call',hint:'Run your cursor through the strands',fly1:'Roots are where it starts',tools:['Cut','Styling','Colour','Blow-dry'],cap4:'Cut · colour · care',cap5:'Pro care to take home',fly2:'20+ years — thousands of looks',about_h:'About us',svc_h:'Services',svc_lead:'We’ll name the exact price after a consultation — it depends on length and goal. Book by phone or WhatsApp.',works_h:'Work',trail_p:'Move your cursor or finger',more:'Show all',less:'Show less',shop_h:'Shop',shop_lead:'Professional colour and care products — the same ones we use in the studio. Build your order, it goes to us on WhatsApp, and you pick up and pay at the studio.',h1:'Choose',h1d:'Add products to the bag',h2:'Send',h2d:'The order goes to us on WhatsApp',h3:'Pick up',h3d:'Pay and collect at the studio',ct_h:'Contact',phone:'Phone',addr:'Address',hours:'Opening hours',route:'Get directions',cart:'Bag',total:'Total',yname:'Your name',send:'Send order via WhatsApp',send_note:'We’ll confirm availability. Pay and collect at the studio.',add:'Add',added:'In bag',na:'Out of stock',empty:'The bag is empty',from:'from',all:'All',color:'Colour',care:'Care',style:'Styling',wa_hi:'Hi! I’d like to order for pickup at KORNI:',wa_name:'Name',wa_tot:'Total',wa_book:'Hi! I’d like to book an appointment at KORNI.',mq:['CUT','COLOUR','CARE','KORNI.TLV']},
+ he:{ba_h:'לפני / אחרי',ba_lead:'גררו את הקו כדי להשוות.',ba_b:'לפני',ba_a:'אחרי',n_about:'אודות',n_svc:'שירותים',n_works:'עבודות',n_shop:'חנות',n_ct:'צור קשר',call:'להתקשר',hint:'העבירו את הסמן בין הקווצות',fly1:'הכל מתחיל מהשורשים',tools:['תספורת','עיצוב','צבע','פן'],cap4:'תספורת · צבע · טיפוח',cap5:'טיפוח מקצועי הביתה',fly2:'מעל 20 שנה — אלפי מראות',about_h:'אודותינו',svc_h:'שירותים',svc_lead:'את המחיר המדויק נגיד אחרי ייעוץ — הוא תלוי באורך ובמטרה. קביעת תור בטלפון או בוואטסאפ.',works_h:'עבודות',trail_p:'הזיזו את הסמן או האצבע',more:'להציג הכל',less:'להציג פחות',shop_h:'חנות',shop_lead:'מוצרים מקצועיים לצבע ולטיפוח — אותם מוצרים שאנחנו עובדים איתם בסטודיו. מרכיבים הזמנה, היא נשלחת אלינו בוואטסאפ, ואוספים ומשלמים בסטודיו.',h1:'בוחרים',h1d:'מוסיפים מוצרים לסל',h2:'שולחים',h2d:'ההזמנה נשלחת אלינו בוואטסאפ',h3:'אוספים',h3d:'תשלום ואיסוף בסטודיו',ct_h:'צור קשר',phone:'טלפון',addr:'כתובת',hours:'שעות פתיחה',route:'לנווט',cart:'סל',total:'סה״כ',yname:'השם שלך',send:'לשלוח הזמנה בוואטסאפ',send_note:'נאשר זמינות. תשלום ואיסוף בסטודיו.',add:'להוסיף',added:'בסל',na:'אזל מהמלאי',empty:'הסל ריק',from:'החל מ-',all:'הכל',color:'צבע',care:'טיפוח',style:'עיצוב',wa_hi:'שלום! אני רוצה להזמין לאיסוף ב-KORNI:',wa_name:'שם',wa_tot:'סה״כ',wa_book:'שלום! אני רוצה לקבוע תור ב-KORNI.',mq:['תספורת','צבע','טיפוח','KORNI.TLV']}};
 document.querySelectorAll('[data-t]').forEach(e=>{T.ru[e.dataset.t]=e.textContent});
-Object.assign(T.ru,{tools:['Стрижка','Укладка','Окрашивание','Сушка'],cap4:'Стрижка · цвет · уход',cap5:'Профессиональный уход домой',works_h:'Работы',less:'Свернуть',add:'В корзину',added:'В корзине',na:'Нет в наличии',empty:'Корзина пуста',from:'от',all:'Все',color:'Окрашивание',care:'Уход',style:'Стайлинг',wa_hi:'Здравствуйте! Хочу заказать для самовывоза в KORNI:',wa_name:'Имя',wa_tot:'Итого',wa_book:'Здравствуйте! Хочу записаться в KORNI.',mq:['СТРИЖКА','ЦВЕТ','УХОД','KORNI.TLV']});
+Object.assign(T.ru,{ba_h:'До / После',ba_lead:'Потяните полоску, чтобы сравнить.',ba_b:'ДО',ba_a:'ПОСЛЕ',tools:['Стрижка','Укладка','Окрашивание','Сушка'],cap4:'Стрижка · цвет · уход',cap5:'Профессиональный уход домой',works_h:'Работы',less:'Свернуть',add:'В корзину',added:'В корзине',na:'Нет в наличии',empty:'Корзина пуста',from:'от',all:'Все',color:'Окрашивание',care:'Уход',style:'Стайлинг',wa_hi:'Здравствуйте! Хочу заказать для самовывоза в KORNI:',wa_name:'Имя',wa_tot:'Итого',wa_book:'Здравствуйте! Хочу записаться в KORNI.',mq:['СТРИЖКА','ЦВЕТ','УХОД','KORNI.TLV']});
 
 let L='ru';try{L=localStorage.getItem('korni_lang')||'ru'}catch(e){}
 if(!T[L])L='ru';
@@ -453,7 +472,7 @@ const src=p=>p?encodeURI(String(p).replace(/^\/+/,'')).replace(/["'()]/g,''):'';
 const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'#';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let S={},G=[],P=[];const cart=new Map();let cat='all';
+let S={},G=[],P=[],BA=[];const cart=new Map();let cat='all';
 
 /* ===== пряди (hero) ===== */
 const cv=$('#hair'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,strands=[];const m={x:-999,y:-999,vx:0,vy:0,on:false};
@@ -597,6 +616,8 @@ function render(){
   $('#cap3t').textContent=(S.masters||[]).map(x=>tr(x.name)).filter(Boolean).join(L==='en'?' & ':L==='he'?' ו':' и ');
   if(calm)$('#mos2').classList.add('live');
   fitWords();(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitWords();onScroll()});
+  {const ba=BA.filter(x=>x.before&&x.after);$('#ba').hidden=!ba.length;
+   $('#baRow').innerHTML=ba.map(x=>`<figure class="rv"><div class="ba" dir="ltr"><img src="${esc(src(x.after))}" alt="${esc(t('ba_a'))}" loading="lazy"><img class="bf" src="${esc(src(x.before))}" alt="${esc(t('ba_b'))}" loading="lazy"><span class="tg l">${esc(t('ba_b'))}</span><span class="tg r">${esc(t('ba_a'))}</span><span class="ln"></span><span class="kn">↔</span><input type="range" min="0" max="100" value="50" aria-label="${esc(t('ba_h'))}"></div>${tr(x.caption)?`<figcaption>${esc(tr(x.caption))}</figcaption>`:''}</figure>`).join('');}
   renderChips();renderGoods();renderCart();watch();onScroll();
 }
 function renderChips(){const cats=['all',...['color','care','style'].filter(k=>P.some(p=>p.category===k))];$('#chips').innerHTML=cats.map(k=>`<button data-c="${k}" aria-pressed="${k===cat}">${t(k)}</button>`).join('')}
@@ -646,8 +667,10 @@ function setLang(l){L=l;try{localStorage.setItem('korni_lang',l)}catch(e){}
   $$('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));render()}
 $$('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
+$('#baRow').addEventListener('input',e=>{const r=e.target;if(r.type==='range')r.parentNode.style.setProperty('--x',r.value+'%')});
 const load=f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
-Promise.all([load('site'),load('gallery'),load('products')]).then(([s,g,p])=>{
+Promise.all([load('site'),load('gallery'),load('products'),load('beforeafter')]).then(([s,g,p,b])=>{
+  BA=Array.isArray(b)?b:[];
   S=s||{};G=(g||[]).filter(x=>x&&x.image);P=(p||[]).filter(x=>x&&tr(x.name)).map(x=>({...x,price:Math.max(0,Number(x.price)||0),category:['color','care','style'].includes(x.category)?x.category:'care'}));
   S.services=(S.services||[]).map(x=>({...x,price:Math.max(0,Number(x.price)||0)}));setLang(L);
 });
