@@ -18,8 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231a0f00%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23D7A5E3%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2036l7-3%208%2018%2011-36h26%22/%3E%3Cpath%20d%3D%22M34%2033c0-6%209-6%2011%200s11%206%2011%200-9-6-11%200-11%206-11%200z%22/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/BravoRG.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /*
 VOICE: авторская студия двух мастеров; спокойно, но с характером
@@ -28,8 +27,8 @@ PICTURE: холст из сотен сиреневых прядей за лог�
 COLOUR and TYPE: фирменные #1a0f00 / белый / #D7A5E3; BravoRG + BravoSC, иврит — Heebo
 LAYOUT: пряди → полёт в фото → о нас → услуги → след из фото + работы → магазин → контакты
 */
-@font-face{font-family:'BravoRG';src:url('assets/fonts/BravoRG.woff') format('woff');font-display:swap}
-@font-face{font-family:'BravoSC';src:url('assets/fonts/BravoSC.woff') format('woff');font-display:swap}
+@font-face{font-family:'BravoRG';src:url('assets/fonts/BravoRG.woff2') format('woff2'),url('assets/fonts/BravoRG.woff') format('woff');font-display:swap}
+@font-face{font-family:'BravoSC';src:url('assets/fonts/BravoSC.woff2') format('woff2'),url('assets/fonts/BravoSC.woff') format('woff');font-display:swap}
 :root{color-scheme:dark;--bg:#1a0f00;--bg2:#120a00;--card:#221504;--line:#3a2808;--ink:#f5f1ea;--muted:#b09474;--pink:#D7A5E3;
   --f:'BravoRG','Heebo',ui-sans-serif,system-ui,sans-serif;--fsc:'BravoSC','Heebo',ui-sans-serif,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -442,13 +441,13 @@ html.intro-b.intro-bk .logo .p::before,html.intro-b.intro-bk .logo .p::after{opa
   <symbol id="d-care" viewBox="0 0 60 120"><g fill="none" stroke="#1a0f00" stroke-width="2.4"><rect x="24" y="4" width="12" height="14" rx="2"/><path d="M22 18h16v8c8 4 12 10 12 18v66a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V44c0-8 4-14 12-18z"/><path d="M10 62h40M10 92h40" opacity=".5"/></g></symbol>
   <symbol id="d-color" viewBox="0 0 60 120"><g fill="none" stroke="#1a0f00" stroke-width="2.4"><path d="M12 6h36l-4 84H16z"/><path d="M16 90h28v8H16zM22 98h16v18H22z"/><path d="M13 26h34" opacity=".5"/></g></symbol>
   <symbol id="d-style" viewBox="0 0 60 120"><g fill="none" stroke="#1a0f00" stroke-width="2.4"><rect x="8" y="38" width="44" height="12" rx="3"/><path d="M10 50h40v50a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z"/><path d="M10 64h40" opacity=".5"/></g></symbol>
-  <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#E6BFF0"/><stop offset="1" stop-color="#9b4fc0"/></linearGradient>
+  
   <symbol id="t-scis" viewBox="-4 -4 108 108"><g fill="none" stroke="#1a0f00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M35 67L77 5Q81 3 83 8L43 71Z"/><path d="M65 67L23 5Q19 3 17 8L57 71Z"/><circle cx="29" cy="81" r="13"/><circle cx="29" cy="81" r="6.5"/><circle cx="71" cy="81" r="13"/><circle cx="71" cy="81" r="6.5"/><circle cx="50" cy="46" r="2.6"/></g></symbol>
   <symbol id="t-comb" viewBox="-4 -4 108 108"><g fill="none" stroke="#1a0f00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M56 6Q56 3 59 3H71Q74 3 74 6V90Q74 97 67 97Q60 97 60 90V66H56Z"/><rect x="24" y="7.0" width="32" height="6.4" rx="3.2"/><rect x="24" y="16.6" width="32" height="6.4" rx="3.2"/><rect x="24" y="26.2" width="32" height="6.4" rx="3.2"/><rect x="24" y="35.8" width="32" height="6.4" rx="3.2"/><rect x="24" y="45.4" width="32" height="6.4" rx="3.2"/><rect x="24" y="55.0" width="32" height="6.4" rx="3.2"/></g></symbol>
   <symbol id="t-brush" viewBox="-4 -4 108 108"><g fill="none" stroke="#1a0f00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 52H70Q70 88 40 88Q10 88 10 52Z"/><path d="M18 60H62" /><path d="M58 44L84 8Q88 5 91 9L65 47Z"/><path d="M50 46L58 40L68 48L60 56Z"/><path d="M48 50L56 58L50 66Q44 62 48 50Z"/></g></symbol>
   <symbol id="t-dryer" viewBox="-4 -4 108 108"><g fill="none" stroke="#1a0f00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="38" r="22"/><circle cx="62" cy="38" r="10"/><path d="M40 28H18Q12 28 12 34V42Q12 48 18 48H40"/><path d="M52 58L58 90Q59 94 63 94H70Q74 94 74 90L72 58"/><path d="M58 72H72"/><path d="M2 32H6M0 38H6M2 44H6"/></g></symbol>
-  <symbol id="t-roll" viewBox="0 0 100 100"><g fill="none" stroke="#1a0f00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="16" width="36" height="68" rx="9"/><path d="M32 32H68M32 50H68M32 68H68"/><path d="M26 24H32M26 42H32M26 60H32M26 76H32M68 24H74M68 42H74M68 60H74M68 76H74" opacity=".6"/></g></symbol>
-  <symbol id="t-mirror" viewBox="0 0 100 100"><g fill="none" stroke="#1a0f00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="38" r="24"/><circle cx="50" cy="38" r="18" opacity=".5"/><path d="M50 62V88M44 88H56M38 28Q42 21 50 20"/></g></symbol>
+  
+  
 </svg>
 
 <header id="hdr">
@@ -909,7 +908,7 @@ setInterval(()=>{
 },1100);
 lb.onclick=()=>lb.classList.remove('on');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);openC(false);lb.classList.remove('on')}});
-function setLang(l){L=l;try{localStorage.setItem('korni_lang',l)}catch(e){}
+function setLang(l){L=l;if(l==='he'&&!document.getElementById('heebo')){const k=document.createElement('link');k.id='heebo';k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&display=swap';document.head.appendChild(k)}try{localStorage.setItem('korni_lang',l)}catch(e){}
   document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr';
   $$('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));render()}
 $$('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
