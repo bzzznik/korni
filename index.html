@@ -286,6 +286,14 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
 .ba .tg.l{left:10px}.ba .tg.r{right:10px}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba-row figcaption{margin-top:10px;color:var(--muted);font-size:17px}
+.oc{display:inline-flex;align-items:center;gap:8px;font-size:17px;color:var(--muted);margin-top:6px}
+.oc i{width:9px;height:9px;border-radius:50%;background:#8a7a66;flex:none}
+.oc.on{color:var(--ink)}.oc.on i{background:#7fd48a;box-shadow:0 0 0 0 rgba(127,212,138,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(127,212,138,0)}100%{box-shadow:0 0 0 0 rgba(127,212,138,0)}}
+.hero .oc{justify-content:center;width:100%;margin-top:14px;opacity:0;animation:rise .9s .9s forwards}
+.wk{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;font-size:19px}.wk .td{color:var(--pink)}.wk .x{color:var(--muted)}
+.mapbtns{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;gap:10px;flex-wrap:wrap}.mapbtns .maproute{position:static}
+.btn.waze{background:#33ccff;border-color:#33ccff;color:#0b1a24}.btn.waze:hover{background:#6bdcff}
 </style>
 </head>
 <body>
@@ -331,6 +339,7 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
     <div class="ctas">
       <a class="btn solid js-tel" href="#"><svg><use href="#i-phone"/></svg><span data-t="call">Позвонить</span></a>
       <a class="btn ghost js-wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      <div class="oc js-oc" hidden><i></i><span></span></div>
     </div>
   </div>
   <div class="hint" data-t="hint">Проведите по прядям</div>
@@ -423,9 +432,10 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
   <h2 class="rv"><span data-t="ct_h">Контакты</span> <span class="br">[ ⌂ ]</span></h2>
   <div class="ct">
     <div class="ci">
-      <div><div class="l" data-t="phone">Телефон</div><a class="v js-tel js-phone" href="#"></a></div>
+      <div><div class="l" data-t="phone">Телефон</div><a class="v js-tel js-phone" href="#"></a><br><span class="oc js-oc" hidden><i></i><span></span></span></div>
       <div><div class="l" data-t="addr">Адрес</div><span class="v" data-c="contacts.address"></span></div>
-      <div><div class="l" data-t="hours">Часы работы</div><span class="v" data-c="contacts.hours"></span></div>
+      <div><div class="l" data-t="hours">Часы работы</div><div class="wk" id="wk"></div></div>
+      <div id="parkRow" hidden><div class="l" data-t="parking">Парковка</div><span class="v" style="font-size:19px" id="park"></span></div>
       <div class="soc">
         <a class="btn solid js-tel" href="#"><svg><use href="#i-phone"/></svg><span data-t="call">Позвонить</span></a>
         <a class="btn ghost js-wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
@@ -434,7 +444,10 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
     </div>
     <div class="mapcard gmap live">
       <iframe class="js-gmap" title="Карта KORNI.TLV" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><i class="tint"></i>
+<div class="mapbtns">
       <a class="btn solid maproute js-map" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="route">Построить маршрут</span></a>
+      <a class="btn waze js-waze" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.2 3C7.3 3 3.6 6.7 3.6 11c0 1.6-.6 2.6-1.6 3.2.9 1.6 2.6 2.7 4.5 3a2.3 2.3 0 0 0 4.4.6h2.6a2.3 2.3 0 0 0 4.5-.4c2.4-1.4 4-3.9 4-6.6C22 6.6 17.6 3 12.2 3zM9.3 9.6a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm5.6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm-6 2.6h1.2a2 2 0 0 0 3.8 0h1.2a3.1 3.1 0 0 1-6.2 0z"/></svg>Waze</a>
+    </div>
     </div>
   </div>
 </div></section>
@@ -458,10 +471,10 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
 {
 /* Тексты интерфейса. Всё содержимое (фото, товары, тексты о себе, контакты) — в папке data/ и редактируется через Pages CMS */
 const T={ru:{},
- en:{ba_h:'Before / After',ba_lead:'Drag the line to compare.',ba_b:'BEFORE',ba_a:'AFTER',n_about:'About',n_svc:'Services',n_works:'Work',n_shop:'Shop',n_ct:'Contact',call:'Call',hint:'Run your cursor through the strands',fly1:'Roots are where it starts',tools:['Cut','Styling','Colour','Blow-dry'],cap4:'Cut · colour · care',cap5:'Pro care to take home',fly2:'20+ years — thousands of looks',about_h:'About us',svc_h:'Services',svc_lead:'We’ll name the exact price after a consultation — it depends on length and goal. Book by phone or WhatsApp.',works_h:'Work',trail_p:'Move your cursor or finger',more:'Show all',less:'Show less',shop_h:'Shop',shop_lead:'Professional colour and care products — the same ones we use in the studio. Build your order, it goes to us on WhatsApp, and you pick up and pay at the studio.',h1:'Choose',h1d:'Add products to the bag',h2:'Send',h2d:'The order goes to us on WhatsApp',h3:'Pick up',h3d:'Pay and collect at the studio',ct_h:'Contact',phone:'Phone',addr:'Address',hours:'Opening hours',route:'Get directions',cart:'Bag',total:'Total',yname:'Your name',send:'Send order via WhatsApp',send_note:'We’ll confirm availability. Pay and collect at the studio.',add:'Add',added:'In bag',na:'Out of stock',empty:'The bag is empty',from:'from',all:'All',color:'Colour',care:'Care',style:'Styling',wa_hi:'Hi! I’d like to order for pickup at KORNI:',wa_name:'Name',wa_tot:'Total',wa_book:'Hi! I’d like to book an appointment at KORNI.',mq:['CUT','COLOUR','CARE','KORNI.TLV']},
- he:{ba_h:'לפני / אחרי',ba_lead:'גררו את הקו כדי להשוות.',ba_b:'לפני',ba_a:'אחרי',n_about:'אודות',n_svc:'שירותים',n_works:'עבודות',n_shop:'חנות',n_ct:'צור קשר',call:'להתקשר',hint:'העבירו את הסמן בין הקווצות',fly1:'הכל מתחיל מהשורשים',tools:['תספורת','עיצוב','צבע','פן'],cap4:'תספורת · צבע · טיפוח',cap5:'טיפוח מקצועי הביתה',fly2:'מעל 20 שנה — אלפי מראות',about_h:'אודותינו',svc_h:'שירותים',svc_lead:'את המחיר המדויק נגיד אחרי ייעוץ — הוא תלוי באורך ובמטרה. קביעת תור בטלפון או בוואטסאפ.',works_h:'עבודות',trail_p:'הזיזו את הסמן או האצבע',more:'להציג הכל',less:'להציג פחות',shop_h:'חנות',shop_lead:'מוצרים מקצועיים לצבע ולטיפוח — אותם מוצרים שאנחנו עובדים איתם בסטודיו. מרכיבים הזמנה, היא נשלחת אלינו בוואטסאפ, ואוספים ומשלמים בסטודיו.',h1:'בוחרים',h1d:'מוסיפים מוצרים לסל',h2:'שולחים',h2d:'ההזמנה נשלחת אלינו בוואטסאפ',h3:'אוספים',h3d:'תשלום ואיסוף בסטודיו',ct_h:'צור קשר',phone:'טלפון',addr:'כתובת',hours:'שעות פתיחה',route:'לנווט',cart:'סל',total:'סה״כ',yname:'השם שלך',send:'לשלוח הזמנה בוואטסאפ',send_note:'נאשר זמינות. תשלום ואיסוף בסטודיו.',add:'להוסיף',added:'בסל',na:'אזל מהמלאי',empty:'הסל ריק',from:'החל מ-',all:'הכל',color:'צבע',care:'טיפוח',style:'עיצוב',wa_hi:'שלום! אני רוצה להזמין לאיסוף ב-KORNI:',wa_name:'שם',wa_tot:'סה״כ',wa_book:'שלום! אני רוצה לקבוע תור ב-KORNI.',mq:['תספורת','צבע','טיפוח','KORNI.TLV']}};
+ en:{parking:'Parking',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],off:'closed',oc_open:'Open until {t}',oc_soon:'Opens today at {t}',oc_closed:'Closed now',oc_next:'opens {d} at {t}',oc_today_off:'Closed today',oc_tom:'tomorrow',ba_h:'Before / After',ba_lead:'Drag the line to compare.',ba_b:'BEFORE',ba_a:'AFTER',n_about:'About',n_svc:'Services',n_works:'Work',n_shop:'Shop',n_ct:'Contact',call:'Call',hint:'Run your cursor through the strands',fly1:'Roots are where it starts',tools:['Cut','Styling','Colour','Blow-dry'],cap4:'Cut · colour · care',cap5:'Pro care to take home',fly2:'20+ years — thousands of looks',about_h:'About us',svc_h:'Services',svc_lead:'We’ll name the exact price after a consultation — it depends on length and goal. Book by phone or WhatsApp.',works_h:'Work',trail_p:'Move your cursor or finger',more:'Show all',less:'Show less',shop_h:'Shop',shop_lead:'Professional colour and care products — the same ones we use in the studio. Build your order, it goes to us on WhatsApp, and you pick up and pay at the studio.',h1:'Choose',h1d:'Add products to the bag',h2:'Send',h2d:'The order goes to us on WhatsApp',h3:'Pick up',h3d:'Pay and collect at the studio',ct_h:'Contact',phone:'Phone',addr:'Address',hours:'Opening hours',route:'Get directions',cart:'Bag',total:'Total',yname:'Your name',send:'Send order via WhatsApp',send_note:'We’ll confirm availability. Pay and collect at the studio.',add:'Add',added:'In bag',na:'Out of stock',empty:'The bag is empty',from:'from',all:'All',color:'Colour',care:'Care',style:'Styling',wa_hi:'Hi! I’d like to order for pickup at KORNI:',wa_name:'Name',wa_tot:'Total',wa_book:'Hi! I’d like to book an appointment at KORNI.',mq:['CUT','COLOUR','CARE','KORNI.TLV']},
+ he:{parking:'חניה',days:['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],off:'סגור',oc_open:'פתוח עד {t}',oc_soon:'נפתח היום ב-{t}',oc_closed:'סגור כעת',oc_next:'נפתח {d} ב-{t}',oc_today_off:'היום סגור',oc_tom:'מחר',ba_h:'לפני / אחרי',ba_lead:'גררו את הקו כדי להשוות.',ba_b:'לפני',ba_a:'אחרי',n_about:'אודות',n_svc:'שירותים',n_works:'עבודות',n_shop:'חנות',n_ct:'צור קשר',call:'להתקשר',hint:'העבירו את הסמן בין הקווצות',fly1:'הכל מתחיל מהשורשים',tools:['תספורת','עיצוב','צבע','פן'],cap4:'תספורת · צבע · טיפוח',cap5:'טיפוח מקצועי הביתה',fly2:'מעל 20 שנה — אלפי מראות',about_h:'אודותינו',svc_h:'שירותים',svc_lead:'את המחיר המדויק נגיד אחרי ייעוץ — הוא תלוי באורך ובמטרה. קביעת תור בטלפון או בוואטסאפ.',works_h:'עבודות',trail_p:'הזיזו את הסמן או האצבע',more:'להציג הכל',less:'להציג פחות',shop_h:'חנות',shop_lead:'מוצרים מקצועיים לצבע ולטיפוח — אותם מוצרים שאנחנו עובדים איתם בסטודיו. מרכיבים הזמנה, היא נשלחת אלינו בוואטסאפ, ואוספים ומשלמים בסטודיו.',h1:'בוחרים',h1d:'מוסיפים מוצרים לסל',h2:'שולחים',h2d:'ההזמנה נשלחת אלינו בוואטסאפ',h3:'אוספים',h3d:'תשלום ואיסוף בסטודיו',ct_h:'צור קשר',phone:'טלפון',addr:'כתובת',hours:'שעות פתיחה',route:'לנווט',cart:'סל',total:'סה״כ',yname:'השם שלך',send:'לשלוח הזמנה בוואטסאפ',send_note:'נאשר זמינות. תשלום ואיסוף בסטודיו.',add:'להוסיף',added:'בסל',na:'אזל מהמלאי',empty:'הסל ריק',from:'החל מ-',all:'הכל',color:'צבע',care:'טיפוח',style:'עיצוב',wa_hi:'שלום! אני רוצה להזמין לאיסוף ב-KORNI:',wa_name:'שם',wa_tot:'סה״כ',wa_book:'שלום! אני רוצה לקבוע תור ב-KORNI.',mq:['תספורת','צבע','טיפוח','KORNI.TLV']}};
 document.querySelectorAll('[data-t]').forEach(e=>{T.ru[e.dataset.t]=e.textContent});
-Object.assign(T.ru,{ba_h:'До / После',ba_lead:'Потяните полоску, чтобы сравнить.',ba_b:'ДО',ba_a:'ПОСЛЕ',tools:['Стрижка','Укладка','Окрашивание','Сушка'],cap4:'Стрижка · цвет · уход',cap5:'Профессиональный уход домой',works_h:'Работы',less:'Свернуть',add:'В корзину',added:'В корзине',na:'Нет в наличии',empty:'Корзина пуста',from:'от',all:'Все',color:'Окрашивание',care:'Уход',style:'Стайлинг',wa_hi:'Здравствуйте! Хочу заказать для самовывоза в KORNI:',wa_name:'Имя',wa_tot:'Итого',wa_book:'Здравствуйте! Хочу записаться в KORNI.',mq:['СТРИЖКА','ЦВЕТ','УХОД','KORNI.TLV']});
+Object.assign(T.ru,{parking:'Парковка',days:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],off:'выходной',oc_open:'Открыто до {t}',oc_soon:'Откроемся сегодня в {t}',oc_closed:'Сейчас закрыто',oc_next:'откроемся {d} в {t}',oc_today_off:'Сегодня выходной',oc_tom:'завтра',ba_h:'До / После',ba_lead:'Потяните полоску, чтобы сравнить.',ba_b:'ДО',ba_a:'ПОСЛЕ',tools:['Стрижка','Укладка','Окрашивание','Сушка'],cap4:'Стрижка · цвет · уход',cap5:'Профессиональный уход домой',works_h:'Работы',less:'Свернуть',add:'В корзину',added:'В корзине',na:'Нет в наличии',empty:'Корзина пуста',from:'от',all:'Все',color:'Окрашивание',care:'Уход',style:'Стайлинг',wa_hi:'Здравствуйте! Хочу заказать для самовывоза в KORNI:',wa_name:'Имя',wa_tot:'Итого',wa_book:'Здравствуйте! Хочу записаться в KORNI.',mq:['СТРИЖКА','ЦВЕТ','УХОД','KORNI.TLV']});
 
 let L='ru';try{L=localStorage.getItem('korni_lang')||'ru'}catch(e){}
 if(!T[L])L='ru';
@@ -654,6 +667,8 @@ function render(){
   $$('.js-wa').forEach(a=>a.href='https://wa.me/'+(c.whatsapp||'').replace(/\D/g,'')+'?text='+encodeURIComponent(t('wa_book')));
   $$('.js-ig').forEach(a=>{a.href=safeUrl(c.instagram);a.style.display=c.instagram?'':'none'});
   $$('.js-map').forEach(a=>a.href=safeUrl(c.map));
+  {const ad=(c.address&&(c.address.he||c.address.en||c.address.ru))||'';$$('.js-waze').forEach(a=>{a.href='https://waze.com/ul?q='+encodeURIComponent(ad)+'&navigate=yes';a.style.display=ad?'':'none'})}
+  renderHours();
   {const ad=(c.address&&(c.address.en||c.address.he||c.address.ru))||'';const u='https://maps.google.com/maps?q='+encodeURIComponent(ad)+'&z=16&hl='+(L==='he'?'iw':L)+'&output=embed';
    $$('.js-gmap').forEach(f=>{if(ad&&f.dataset.u!==u){f.dataset.u=u;f.src=u}})}
   const ab=S.about||{};
@@ -729,6 +744,25 @@ function setLang(l){L=l;try{localStorage.setItem('korni_lang',l)}catch(e){}
 $$('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
 $('#baRow').addEventListener('input',e=>{const r=e.target;if(r.type==='range')r.parentNode.style.setProperty('--x',r.value+'%')});
+
+/* часы работы и «открыто сейчас» по израильскому времени */
+const WD=['sun','mon','tue','wed','thu','fri','sat'];
+function ilNow(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return{date:`${p.year}-${p.month}-${p.day}`,dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),min:(+p.hour)*60+(+p.minute)}}
+const rng=v=>{const m=String(v||'').replace(/\s/g,'').match(/^(\d{1,2})[:.](\d{2})[-–—](\d{1,2})[:.](\d{2})$/);return m?[m[1]*60+ +m[2],m[3]*60+ +m[4]]:null};
+const hm=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+function addDays(d,n){const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+function renderHours(){const c=S.contacts||{},w=c.week;const box=$('#wk');if(!box)return;
+  if(!w){box.innerHTML=`<span class="v">${esc(tr(c.hours))}</span>`;$$('.js-oc').forEach(e=>e.hidden=true);return}
+  const now=ilNow(),closed=new Set((c.closed_dates||[]).map(x=>String(x&&x.date||'').trim()).filter(Boolean)),dn=t('days');
+  box.innerHTML=[0,1,2,3,4,5,6].map(i=>{const r=rng(w[WD[i]]);return `<span class="${i===now.dow?'td':''}">${esc(dn[i])}</span><span class="${r?'':'x'}${i===now.dow?' td':''}">${r?hm(r[0])+'–'+hm(r[1]):esc(t('off'))}</span>`}).join('');
+  let msg='',on=false;const today=rng(w[WD[now.dow]]),offToday=closed.has(now.date)||!today;
+  if(!offToday&&now.min>=today[0]&&now.min<today[1]){msg=t('oc_open').replace('{t}',hm(today[1]));on=true}
+  else if(!offToday&&now.min<today[0])msg=t('oc_soon').replace('{t}',hm(today[0]));
+  else{for(let k=1;k<=14;k++){const d=addDays(now.date,k),dw=(now.dow+k)%7,r=rng(w[WD[dw]]);if(r&&!closed.has(d)){msg=(offToday?t('oc_today_off'):t('oc_closed'))+' · '+t('oc_next').replace('{d}',k===1?t('oc_tom'):dn[dw]).replace('{t}',hm(r[0]));break}}}
+  $$('.js-oc').forEach(e=>{e.hidden=!msg;e.classList.toggle('on',on);e.querySelector('span').textContent=msg});
+  const pk=tr(c.parking);$('#parkRow').hidden=!pk;$('#park').textContent=pk||'';}
+setInterval(()=>{if(S.contacts)renderHours()},60000);
 const load=f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
 Promise.all([load('site'),load('gallery'),load('products'),load('beforeafter'),load('team'),load('services'),load('contacts'),load('settings')]).then(([s,g,p,b,tm,sv,ct,st])=>{
   BA=Array.isArray(b)?b:[];

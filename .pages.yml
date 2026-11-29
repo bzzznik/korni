@@ -338,19 +338,52 @@ content:
       type: string
     name: address
     label: Адрес
-  - type: object
+  - name: week
+    label: 'Часы работы по дням — пишите так: 10:00-20:00. Пусто = выходной'
+    type: object
+    fields:
+    - name: sun
+      label: Воскресенье
+      type: string
+    - name: mon
+      label: Понедельник
+      type: string
+    - name: tue
+      label: Вторник
+      type: string
+    - name: wed
+      label: Среда
+      type: string
+    - name: thu
+      label: Четверг
+      type: string
+    - name: fri
+      label: Пятница
+      type: string
+    - name: sat
+      label: Суббота
+      type: string
+  - name: closed_dates
+    label: Дни, когда салон закрыт (праздник, отпуск) — на сайте будет «Сегодня выходной»
+    type: object
+    list: true
+    fields:
+    - name: date
+      label: Дата
+      type: date
+  - name: parking
+    label: Где припарковаться (необязательно)
+    type: object
     fields:
     - name: ru
       label: Русский
-      type: string
+      type: text
     - name: en
       label: English — можно оставить пустым
-      type: string
+      type: text
     - name: he
       label: עברית (иврит) — можно оставить пустым
-      type: string
-    name: hours
-    label: Часы работы
+      type: text
 - name: settings
   label: ⚙️ Праздники и день рождения салона
   type: file
