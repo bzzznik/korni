@@ -1,6 +1,9 @@
 # Pages CMS — панель управления сайтом KORNI.TLV
 # Русский обязателен, English и иврит — по желанию (если пусто, на сайте покажется русский)
 
+# скрыть служебный пункт «Settings» с кодом настроек (правится только через GitHub)
+settings:
+  hide: true
 media:
   input: media
   output: /media
