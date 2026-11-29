@@ -730,9 +730,9 @@ $$('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
 $('#baRow').addEventListener('input',e=>{const r=e.target;if(r.type==='range')r.parentNode.style.setProperty('--x',r.value+'%')});
 const load=f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
-Promise.all([load('site'),load('gallery'),load('products'),load('beforeafter')]).then(([s,g,p,b])=>{
+Promise.all([load('site'),load('gallery'),load('products'),load('beforeafter'),load('team'),load('services'),load('contacts'),load('settings')]).then(([s,g,p,b,tm,sv,ct,st])=>{
   BA=Array.isArray(b)?b:[];
-  S=s||{};G=(g||[]).filter(x=>x&&x.image);P=(p||[]).filter(x=>x&&tr(x.name)).map(x=>({...x,price:Math.max(0,Number(x.price)||0),category:['color','care','style'].includes(x.category)?x.category:'care'}));
+  S=Object.assign({},s||{},tm||{},st||{});if(Array.isArray(sv))S.services=sv;if(ct&&typeof ct==='object')S.contacts=ct;G=(g||[]).filter(x=>x&&x.image);P=(p||[]).filter(x=>x&&tr(x.name)).map(x=>({...x,price:Math.max(0,Number(x.price)||0),category:['color','care','style'].includes(x.category)?x.category:'care'}));
   S.services=(S.services||[]).map(x=>({...x,price:Math.max(0,Number(x.price)||0)}));
   {const nt=S.holidays===false&&!/[?&]theme=/.test(location.search)?null:pickTheme(String(S.birthday||'').trim());if(nt!==THEME){THEME=nt;sizeHair();if(calm)drawHair(0)}}
   setLang(L);

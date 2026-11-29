@@ -1,19 +1,19 @@
 # Pages CMS — панель управления сайтом KORNI.TLV
-# Русский обязателен, English и עברית — по желанию (если пусто, на сайте покажется русский)
+# Русский обязателен, English и иврит — по желанию (если пусто, на сайте покажется русский)
 
 media:
   input: media
   output: /media
 content:
 - name: gallery
-  label: 📷 Работы (галерея и главная)
+  label: 📷 Работы — фото в галерее
   type: file
   path: data/gallery.json
   format: json
   list: true
   fields:
   - name: image
-    label: Фото
+    label: Фото работы
     type: image
     options:
       path: media/works
@@ -26,49 +26,15 @@ content:
   - name: caption
     label: Подпись (необязательно)
     type: string
-- name: beforeafter
-  label: 🔀 До и после
-  type: file
-  path: data/beforeafter.json
-  format: json
-  list: true
-  fields:
-  - name: before
-    label: Фото ДО (снимайте с того же места, что и ПОСЛЕ)
-    type: image
-    options:
-      path: media/ba
-      extensions: [jpg, jpeg, png, webp]
-      rename: safe
-  - name: after
-    label: Фото ПОСЛЕ
-    type: image
-    options:
-      path: media/ba
-      extensions: [jpg, jpeg, png, webp]
-      rename: safe
-  - name: caption
-    label: Подпись (например «Окрашивание AirTouch»), необязательно
-    type: object
-    fields:
-    - name: ru
-      label: Русский
-      type: string
-    - name: en
-      label: English
-      type: string
-    - name: he
-      label: עברית
-      type: string
 - name: products
-  label: 🛍 Магазин
+  label: 🛍 Магазин — товары, фото и цены
   type: file
   path: data/products.json
   format: json
   list: true
   fields:
   - name: image
-    label: Фото товара
+    label: Фото товара (можно снять на телефон)
     type: image
     options:
       path: media/products
@@ -84,28 +50,28 @@ content:
       label: Русский
       type: string
     - name: en
-      label: English
+      label: English — можно оставить пустым
       type: string
     - name: he
-      label: עברית
+      label: עברית (иврит) — можно оставить пустым
       type: string
     name: name
-    label: Название
+    label: Название товара
   - type: object
     fields:
     - name: ru
       label: Русский
       type: string
     - name: en
-      label: English
+      label: English — можно оставить пустым
       type: string
     - name: he
-      label: עברית
+      label: עברית (иврит) — можно оставить пустым
       type: string
     name: desc
-    label: Описание (объём, для чего)
+    label: 'Описание: объём и для чего (необязательно)'
   - name: brand
-    label: Бренд
+    label: Бренд (необязательно)
     type: string
   - name: category
     label: Категория
@@ -119,27 +85,98 @@ content:
       - name: style
         label: Стайлинг
   - name: price
-    label: Цена, ₪
+    label: Цена в шекелях, только число
     type: number
   - name: available
-    label: В наличии
+    label: Есть в наличии (выключите, если закончился)
     type: boolean
     default: true
-- name: site
-  label: ✏️ О нас, услуги, контакты
+- name: services
+  label: 💰 Услуги и цены
   type: file
-  path: data/site.json
+  path: data/services.json
+  format: json
+  list: true
+  fields:
+  - type: object
+    fields:
+    - name: ru
+      label: Русский
+      type: string
+    - name: en
+      label: English — можно оставить пустым
+      type: string
+    - name: he
+      label: עברית (иврит) — можно оставить пустым
+      type: string
+    name: name
+    label: Услуга
+  - type: object
+    fields:
+    - name: ru
+      label: Русский
+      type: string
+    - name: en
+      label: English — можно оставить пустым
+      type: string
+    - name: he
+      label: עברית (иврит) — можно оставить пустым
+      type: string
+    name: desc
+    label: Уточнение (необязательно)
+  - name: price
+    label: Цена «от», в шекелях, только число
+    type: number
+- name: beforeafter
+  label: 🔀 До и после
+  type: file
+  path: data/beforeafter.json
+  format: json
+  list: true
+  fields:
+  - name: before
+    label: Фото ДО (снимайте с того же места, что и ПОСЛЕ)
+    type: image
+    options:
+      path: media/ba
+      extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      rename: safe
+  - name: after
+    label: Фото ПОСЛЕ
+    type: image
+    options:
+      path: media/ba
+      extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      rename: safe
+  - name: caption
+    label: Подпись (например «Окрашивание AirTouch»), необязательно
+    type: object
+    fields:
+    - name: ru
+      label: Русский
+      type: string
+    - name: en
+      label: English — можно оставить пустым
+      type: string
+    - name: he
+      label: עברית (иврит) — можно оставить пустым
+      type: string
+- name: team
+  label: 👥 О нас и мастера
+  type: file
+  path: data/team.json
   format: json
   fields:
-  - name: holidays
-    label: 🎉 Праздничное оформление прядей (Ханука, Новый год, 8 Марта, Пурим…) — включено
-    type: boolean
-    default: true
-  - name: birthday
-    label: День рождения салона (месяц-день, например 06-15) — в этот день на сайте конфетти
-    type: string
   - name: fly_photo
-    label: Большое фото «полёт сквозь KORNI» (лучше горизонтальное или крупный портрет)
+    label: Большое фото за буквами «О НАС» (лучше горизонтальное, где вы вдвоём)
     type: image
     options:
       path: media/team
@@ -155,10 +192,10 @@ content:
       label: Русский
       type: text
     - name: en
-      label: English
+      label: English — можно оставить пустым
       type: text
     - name: he
-      label: עברית
+      label: עברית (иврит) — можно оставить пустым
       type: text
     name: tagline
     label: Подпись под логотипом
@@ -183,10 +220,10 @@ content:
         label: Русский
         type: text
       - name: en
-        label: English
+        label: English — можно оставить пустым
         type: text
       - name: he
-        label: עברית
+        label: עברית (иврит) — можно оставить пустым
         type: text
       name: text1
       label: Текст — абзац 1
@@ -196,10 +233,10 @@ content:
         label: Русский
         type: text
       - name: en
-        label: English
+        label: English — можно оставить пустым
         type: text
       - name: he
-        label: עברית
+        label: עברית (иврит) — можно оставить пустым
         type: text
       name: text2
       label: Текст — абзац 2
@@ -231,10 +268,10 @@ content:
         label: Русский
         type: string
       - name: en
-        label: English
+        label: English — можно оставить пустым
         type: string
       - name: he
-        label: עברית
+        label: עברית (иврит) — можно оставить пустым
         type: string
       name: name
       label: Имя
@@ -244,10 +281,10 @@ content:
         label: Русский
         type: string
       - name: en
-        label: English
+        label: English — можно оставить пустым
         type: string
       - name: he
-        label: עברית
+        label: עברית (иврит) — можно оставить пустым
         type: string
       name: role
       label: Специализация
@@ -257,90 +294,70 @@ content:
         label: Русский
         type: text
       - name: en
-        label: English
+        label: English — можно оставить пустым
         type: text
       - name: he
-        label: עברית
+        label: עברית (иврит) — можно оставить пустым
         type: text
       name: desc
       label: О себе
     - name: phone
       label: Личный телефон (необязательно)
       type: string
-  - name: services
-    label: Услуги и цены
-    type: object
-    list:
-      collapsible: true
+- name: contacts
+  label: 📞 Контакты и часы работы
+  type: file
+  path: data/contacts.json
+  format: json
+  fields:
+  - name: phone
+    label: Телефон (+972 …)
+    type: string
+  - name: whatsapp
+    label: WhatsApp — только цифры, 972…
+    type: string
+  - name: instagram
+    label: Instagram — ссылка
+    type: string
+  - name: map
+    label: Ссылка на Google Maps
+    type: string
+  - type: object
     fields:
-    - type: object
-      fields:
-      - name: ru
-        label: Русский
-        type: string
-      - name: en
-        label: English
-        type: string
-      - name: he
-        label: עברית
-        type: string
-      name: name
-      label: Услуга
-    - type: object
-      fields:
-      - name: ru
-        label: Русский
-        type: string
-      - name: en
-        label: English
-        type: string
-      - name: he
-        label: עברית
-        type: string
-      name: desc
-      label: Уточнение (необязательно)
-    - name: price
-      label: Цена «от», ₪
-      type: number
-  - name: contacts
-    label: Контакты
-    type: object
+    - name: ru
+      label: Русский
+      type: string
+    - name: en
+      label: English — можно оставить пустым
+      type: string
+    - name: he
+      label: עברית (иврит) — можно оставить пустым
+      type: string
+    name: address
+    label: Адрес
+  - type: object
     fields:
-    - name: phone
-      label: Телефон (+972 …)
+    - name: ru
+      label: Русский
       type: string
-    - name: whatsapp
-      label: WhatsApp — только цифры, 972…
+    - name: en
+      label: English — можно оставить пустым
       type: string
-    - name: instagram
-      label: Instagram — ссылка
+    - name: he
+      label: עברית (иврит) — можно оставить пустым
       type: string
-    - name: map
-      label: Ссылка на Google Maps
-      type: string
-    - type: object
-      fields:
-      - name: ru
-        label: Русский
-        type: string
-      - name: en
-        label: English
-        type: string
-      - name: he
-        label: עברית
-        type: string
-      name: address
-      label: Адрес
-    - type: object
-      fields:
-      - name: ru
-        label: Русский
-        type: string
-      - name: en
-        label: English
-        type: string
-      - name: he
-        label: עברית
-        type: string
-      name: hours
-      label: Часы работы
+    name: hours
+    label: Часы работы
+- name: settings
+  label: ⚙️ Праздники и день рождения салона
+  type: file
+  path: data/settings.json
+  format: json
+  fields:
+  - name: holidays
+    label: 🎉 Праздничное оформление прядей (Ханука, Новый год, 8 Марта, Пурим…) — включено
+    type: boolean
+    default: true
+  - name: birthday
+    label: День рождения салона (месяц-день, например 06-15) — в этот день на сайте конфетти
+    type: string

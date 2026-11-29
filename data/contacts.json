@@ -1,0 +1,16 @@
+{
+  "phone": "+972 53-304-5100",
+  "whatsapp": "972533045100",
+  "instagram": "https://www.instagram.com/korni.tlv/",
+  "map": "https://www.google.com/maps/search/?api=1&query=%D7%9E%D7%A8%D7%9B%D7%96+%D7%91%D7%A2%D7%9C%D7%99+%D7%9E%D7%9C%D7%90%D7%9B%D7%94+5+%D7%AA%D7%9C+%D7%90%D7%91%D7%99%D7%91",
+  "address": {
+    "ru": "Тель-Авив, ул. Мерказ Баалей Мелаха, 5",
+    "en": "5 Merkaz Ba’alei Melakha St, Tel Aviv",
+    "he": "מרכז בעלי מלאכה 5, תל אביב"
+  },
+  "hours": {
+    "ru": "Вс–Чт 10:00–20:00 · Пт 9:00–14:00",
+    "en": "Sun–Thu 10:00–20:00 · Fri 9:00–14:00",
+    "he": "א׳–ה׳ 10:00–20:00 · ו׳ 9:00–14:00"
+  }
+}
