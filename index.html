@@ -775,7 +775,7 @@ hero.addEventListener('pointermove',e=>{if(!dn||dn.type!=='mouse'||!(e.buttons&1
   if(!dn.drag&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)>8)dn.drag=true;
   if(dn.drag){const h=cutAt(dn.px,dn.py,e.clientX,e.clientY);dn.px=e.clientX;dn.py=e.clientY;const now=performance.now();if(h&&now-lastSnip>110){snip();lastSnip=now}e.preventDefault()}});
 addEventListener('pointerup',e=>{if(!dn)return;const d=dn;dn=null;if(d.drag)return;
-  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<10&&performance.now()-d.t<450){const w=Math.max(55,innerWidth*.045);if(cutAt(e.clientX-w,e.clientY,e.clientX+w,e.clientY))snip()}});
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<10&&performance.now()-d.t<450){const w=Math.max(18,innerWidth*.015);if(cutAt(e.clientX-w,e.clientY,e.clientX+w,e.clientY))snip()}});
 hero.addEventListener('dragstart',e=>e.preventDefault());
 
 /* ===== полёт сквозь буквы ===== */
