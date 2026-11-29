@@ -334,22 +334,23 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
     if(i<KP.length-2){const nq=KP[i+2],ndx=nq[0]-q[0],ndy=nq[1]-q[1],nl=Math.hypot(ndx,ndy),r2=Math.min(RAD[i+1],nl*.4),tx=q[0]+ndx/nl*r2,ty=q[1]+ndy/nl*r2;
       for(let k=1;k<10;k++){const u=k/10,a1=(1-u)*(1-u),b1=2*(1-u)*u,c1=u*u;PL.push([a1*ex+b1*q[0]+c1*tx,a1*ey+b1*q[1]+c1*ty])}}}
   const CL=[0];for(let i=1;i<PL.length;i++)CL.push(CL[i-1]+Math.hypot(PL[i][0]-PL[i-1][0],PL[i][1]-PL[i-1][1]));const LT=CL[CL.length-1];
-  function at(d){d=Math.max(0,Math.min(LT,d));let lo=0,hi=CL.length-1;while(hi-lo>1){const m=(lo+hi)>>1;CL[m]<d?lo=m:hi=m}
+  const EX=PL[PL.length-1],EP=PL[PL.length-6],EL=Math.hypot(EX[0]-EP[0],EX[1]-EP[1])||1,EUX=(EX[0]-EP[0])/EL,EUY=(EX[1]-EP[1])/EL;
+  function at(d){if(d>LT){const e=d-LT;return[EX[0]+EUX*e,EX[1]+EUY*e-e*.05,-EUY,EUX]}d=Math.max(0,d);let lo=0,hi=CL.length-1;while(hi-lo>1){const m=(lo+hi)>>1;CL[m]<d?lo=m:hi=m}
     const k=(d-CL[lo])/((CL[hi]-CL[lo])||1),x=PL[lo][0]+(PL[hi][0]-PL[lo][0])*k,y=PL[lo][1]+(PL[hi][1]-PL[lo][1])*k,tx=PL[hi][0]-PL[lo][0],ty=PL[hi][1]-PL[lo][1],tl=Math.hypot(tx,ty)||1;return[x,y,-ty/tl,tx/tl]}
   const COL=['215,165,227','236,214,240','245,228,205','196,140,84'],TH=Math.max(6,lh*.2),NS=Math.round(Math.min(260,120+W/9)),S=[];
   const gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
   for(let i=0;i<NS;i++){S.push({o:gs()*TH,lag:Math.pow(rnd(),2.2)*lh*2.4,c:COL[rnd()<.55?0:Math.floor(rnd()*4)],a:.07+rnd()*.24,ph:rnd()*6.28,fq:.6+rnd()*2.2,am:1+rnd()*6,
     fly:rnd()<.22,fx:(rnd()-.3)*W*.25,fy:.6+rnd()*.9,tail:rnd()*LT*.12,lw:rnd()<.15?1.1:.55})}
-  const DRAW0=.15,DRAW=1.55,REL=2.55,END=3.6;
+  const DRAW0=.15,DRAW=1.55,REL=2.35,END=3.45;
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   function frame(t){cx.clearRect(0,0,W,H);
-    const lead=LT*ease(Math.min(1,Math.max(0,(t-DRAW0)/DRAW))),rel=Math.max(0,t-REL),fade=Math.min(1,rel/.9),paths={};
-    for(const s of S){const front=lead-s.lag;if(front<=s.tail)continue;const key=s.c+'|'+s.a+'|'+s.lw,pa=paths[key]||(paths[key]=new Path2D());
-      const n=Math.max(4,Math.ceil((front-s.tail)/7));let first=true;
-      for(let i=0;i<=n;i++){const d=s.tail+(front-s.tail)*i/n,[x,y,nx,ny]=at(d),edge=Math.max(0,1-(front-d)/(lh*.9)),
+    const rel=Math.max(0,t-REL),sh=rel>0?(LT*.35*rel+LT*.55*rel*rel):0,lead=LT*ease(Math.min(1,Math.max(0,(t-DRAW0)/DRAW)))+sh,fade=Math.min(1,Math.pow(rel/.8,1.15)),paths={};
+    for(const s of S){const front=lead-s.lag,tl=s.tail+sh*(.85+.3*(s.fy-1));if(front<=tl)continue;const key=s.c+'|'+s.a+'|'+s.lw,pa=paths[key]||(paths[key]=new Path2D());
+      const n=Math.max(4,Math.ceil((front-tl)/7));let first=true;
+      for(let i=0;i<=n;i++){const d=tl+(front-tl)*i/n,[x,y,nx,ny]=at(d),edge=Math.max(0,1-(front-d)/(lh*.9)),
           w=s.o*(1+.9*edge)+Math.sin(d*.01*s.fq+t*1.8+s.ph)*s.am*(1+edge*3)+(s.fly?Math.sin(d*.025+t*2.6+s.ph)*(edge*lh*.55+lh*.06):0);
         let X=x+nx*w,Y=y+ny*w;
-        if(rel>0){const k=d/LT,g=rel*rel*H*.55*s.fy*(.4+k);X+=s.fx*rel*(.3+k)+Math.sin(rel*3+d*.02+s.ph)*14*rel;Y+=g}
+        if(rel>0){const e=Math.max(0,d-LT);X+=-ny*0;Y+=s.o*e*.006+Math.sin(rel*2.5+d*.015+s.ph)*rel*10*(s.fly?3:1)}
         if(first){pa.moveTo(X,Y);first=false}else pa.lineTo(X,Y)}}
     for(const k in paths){const[c,a,lw]=k.split('|');cx.lineWidth=+lw;cx.strokeStyle=`rgba(${c},${a*(1-fade)})`;cx.stroke(paths[k])}
     if(t>DRAW0+DRAW*.72&&!el.classList.contains('lg'))el.classList.add('lg');
