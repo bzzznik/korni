@@ -296,10 +296,10 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
 .btn.waze{background:#33ccff;border-color:#33ccff;color:#0b1a24}.btn.waze:hover{background:#6bdcff}
 #intro{position:fixed;inset:0;z-index:300;background:#1a0f00;pointer-events:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-#intro .il{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:#f5f1ea;font:400 clamp(56px,11vw,150px)/1 var(--f);letter-spacing:.04em;opacity:0;transform:scale(.96);transition:opacity .45s,transform .9s cubic-bezier(.2,.7,.2,1),letter-spacing .9s}
+#intro .il{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:#f5f1ea;font:400 clamp(34px,9.5vw,150px)/1 var(--f);letter-spacing:.04em;opacity:0;transform:translateX(var(--shx,0px)) scale(.96);transition:opacity .45s,transform .9s cubic-bezier(.2,.7,.2,1),letter-spacing .9s}
 #intro .il small{font-size:.3em;color:var(--pink);letter-spacing:.12em}
-#intro.lg .il{opacity:1;transform:scale(1);letter-spacing:.08em}
-#intro.out .il{opacity:0;transform:scale(1.06);transition:opacity .5s,transform .7s}
+#intro.lg .il{opacity:1;transform:translateX(var(--shx,0px)) scale(1);letter-spacing:.08em}
+#intro.out .il{opacity:0;transform:translateX(var(--shx,0px)) scale(1.06);transition:opacity .5s,transform .7s}
 #grain{position:fixed;inset:-50%;z-index:250;pointer-events:none;opacity:var(--go,.07);mix-blend-mode:overlay;background-size:180px 180px;animation:grain .9s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-4%,-3%)}80%{transform:translate(6%,5%)}100%{transform:translate(0,0)}}
 @media(prefers-reduced-motion:reduce){#grain{animation:none}}
@@ -325,7 +325,8 @@ html.intro-rev .hcard{transition-delay:.15s}html.intro-rev header{transition-del
   /* габариты логотипа (только слово KORNI.TLV) */
   const il=el.querySelector('.il'),tn=il.firstChild,rg=document.createRange();rg.selectNodeContents(tn);let bx=rg.getBoundingClientRect();
   if(!bx.width)bx={left:W*.3,right:W*.7,top:H*.42,bottom:H*.55,width:W*.4,height:H*.13};
-  const lw=bx.right-bx.left,lh=bx.bottom-bx.top,mx=(bx.left+bx.right)/2,my=(bx.top+bx.bottom)/2;
+  const lw=bx.right-bx.left,lh=Math.max(bx.bottom-bx.top,Math.min(W,H)*.13),mx=(bx.left+bx.right)/2,my=(bx.top+bx.bottom)/2;
+  if(bx.left-lh*1.7<W*.04){const sh=W*.04-(bx.left-lh*1.7);bx={left:bx.left+sh,right:bx.right+sh,top:bx.top,bottom:bx.bottom};il.style.setProperty('--shx',sh+'px')}
   /* опорные точки знака √: вход из-за края → засечка → низ галочки → вверх → черта над словом */
   const top=bx.top-lh*.34,Ax=bx.left-lh*1.05,Ay=my+lh*.12,Bx=Ax+lh*.36,By=bx.bottom+lh*.3,Cx=bx.left-lh*.3;
   /* опорные точки знака √: подлёт слева → засечка → низ галочки → вверх → черта над словом */
@@ -340,7 +341,7 @@ html.intro-rev .hcard{transition-delay:.15s}html.intro-rev header{transition-del
   const EX=PL[PL.length-1],EP=PL[PL.length-6],EL=Math.hypot(EX[0]-EP[0],EX[1]-EP[1])||1,EUX=(EX[0]-EP[0])/EL,EUY=(EX[1]-EP[1])/EL;
   function at(d){if(d>LT){const e=d-LT;return[EX[0]+EUX*e,EX[1]+EUY*e-e*.05,-EUY,EUX]}d=Math.max(0,d);let lo=0,hi=CL.length-1;while(hi-lo>1){const m=(lo+hi)>>1;CL[m]<d?lo=m:hi=m}
     const k=(d-CL[lo])/((CL[hi]-CL[lo])||1),x=PL[lo][0]+(PL[hi][0]-PL[lo][0])*k,y=PL[lo][1]+(PL[hi][1]-PL[lo][1])*k,tx=PL[hi][0]-PL[lo][0],ty=PL[hi][1]-PL[lo][1],tl=Math.hypot(tx,ty)||1;return[x,y,-ty/tl,tx/tl]}
-  const COL=['215,165,227','236,214,240','245,228,205','196,140,84'],TH=Math.max(6,lh*.2),NS=Math.round(Math.min(260,120+W/9)),S=[];
+  const COL=['215,165,227','236,214,240','245,228,205','196,140,84'],TH=Math.max(6,lh*.2),NS=Math.round(Math.min(240,(W<600?70:110)+W/10)),S=[];let STP=W<600?10:7;
   const gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
   for(let i=0;i<NS;i++){S.push({o:gs()*TH,lag:Math.pow(rnd(),2.2)*lh*2.4,c:COL[rnd()<.55?0:Math.floor(rnd()*4)],a:.07+rnd()*.24,ph:rnd()*6.28,fq:.6+rnd()*2.2,am:1+rnd()*6,
     fly:rnd()<.22,fx:(rnd()-.3)*W*.25,fy:.6+rnd()*.9,tail:rnd()*LT*.12,lw:rnd()<.15?1.1:.55})}
@@ -352,7 +353,7 @@ html.intro-rev .hcard{transition-delay:.15s}html.intro-rev header{transition-del
   function frame(t){cx.clearRect(0,0,W,H);
     const rel=Math.max(0,t-REL),sh=rel>0?(LT*.8*rel+LT*.5*rel*rel)*0:0,lead=LEAD(t),fade=Math.min(1,Math.pow(rel/.95,1.1)),paths={};
     for(const s of S){const ov=Math.max(0,lead-LT),front=lead-s.lag,tl=s.tail+ov*(.85+.3*(s.fy-1));if(front<=tl)continue;const key=s.c+'|'+s.a+'|'+s.lw,pa=paths[key]||(paths[key]=new Path2D());
-      const n=Math.max(4,Math.ceil((front-tl)/7));let first=true;
+      const n=Math.max(4,Math.ceil((front-tl)/STP));let first=true;
       for(let i=0;i<=n;i++){const d=tl+(front-tl)*i/n,[x,y,nx,ny]=at(d),edge=Math.max(0,1-(front-d)/(lh*.9)),
           wind=Math.min(1.6,t/1.4)*(.35+edge),w=s.o*(1+.9*edge+wind*.8)+Math.sin(d*.01*s.fq+t*2.6+s.ph)*s.am*(1+edge*3)*(1+wind)+Math.sin(d*.004+t*3.1+s.ph*2)*lh*.12*wind+(s.fly?Math.sin(d*.025+t*3.4+s.ph)*(edge*lh*.7+lh*.08)*(1+wind*.6):0);
         let X=x+nx*w,Y=y+ny*w;
@@ -364,12 +365,16 @@ html.intro-rev .hcard{transition-delay:.15s}html.intro-rev header{transition-del
   }
   const T0=performance.now(),FZ=(q.match(/[?&]introt=([\d.]+)/)||[])[1];
   const SP=1.65; /* замедление всей заставки (1 — исходная скорость) */
-  function f(now){const t=FZ?+FZ/SP:(now-T0)/1000/SP;frame(t);if(FZ)return;if(t<END)requestAnimationFrame(f);else finish()}
+  /* подстройка под слабые телефоны: если кадры тяжёлые — вдвое меньше волос и крупнее шаг */
+  let lt=0,slowN=0,cut=0;
+  function f(now){const t=FZ?+FZ/SP:(now-T0)/1000/SP;
+    if(lt){const dt=now-lt;if(dt>26)slowN++;else slowN=Math.max(0,slowN-1);if(slowN>6&&cut<2){S.splice(0,S.length,...S.filter((_,i)=>i%2));STP+=3;slowN=0;cut++}}lt=now;
+    frame(t);if(FZ)return;if(t<END)requestAnimationFrame(f);else finish()}
   /* конец: убираем заставку → пряди первого экрана падают занавесом → проявляются надписи и меню */
   function finish(){el.remove();window.KORNI_DROP=performance.now();
     setTimeout(()=>{HT.classList.add('intro-rev');HT.classList.remove('intro-on');HT.style.overflow=''},1500);
     setTimeout(()=>HT.classList.remove('intro-rev'),3200)}
-  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>requestAnimationFrame(f));
+  Promise.race([document.fonts&&document.fonts.ready||Promise.resolve(),new Promise(r=>setTimeout(r,700))]).then(()=>requestAnimationFrame(f));
 })();
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
