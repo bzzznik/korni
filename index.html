@@ -296,20 +296,31 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
 .btn.waze{background:#33ccff;border-color:#33ccff;color:#0b1a24}.btn.waze:hover{background:#6bdcff}
 #intro{position:fixed;inset:0;z-index:300;background:#1a0f00;pointer-events:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-#intro .il{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:#f5f1ea;font:400 clamp(34px,9.5vw,150px)/1 var(--f);letter-spacing:.04em;opacity:0;transform:translateX(var(--shx,0px)) scale(.96);transition:opacity .45s,transform .9s cubic-bezier(.2,.7,.2,1),letter-spacing .9s}
-#intro .il small{font-size:.3em;color:var(--pink);letter-spacing:.12em}
-#intro.lg .il{opacity:1;transform:translateX(var(--shx,0px)) scale(1);letter-spacing:.08em}
-#intro.out .il{opacity:0;transform:translateX(var(--shx,0px)) scale(1.06);transition:opacity .5s,transform .7s}
+#intro .il{position:absolute;inset:0;display:grid;place-content:center;color:#fff;font:400 clamp(48px,9vw,128px)/1 var(--f);letter-spacing:.04em;text-shadow:0 4px 40px rgba(26,15,0,.9);opacity:0;transform:translateX(var(--shx,0px)) scale(.97);transition:opacity .6s,transform .9s cubic-bezier(.2,.7,.2,1)}
+#intro.lg .il{opacity:1;transform:translateX(var(--shx,0px)) scale(1)}
+#intro.mv .il{transition:transform .85s cubic-bezier(.65,0,.25,1)}
 #grain{position:fixed;inset:-50%;z-index:250;pointer-events:none;opacity:var(--go,.07);mix-blend-mode:overlay;background-size:180px 180px;animation:grain .9s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-4%,-3%)}80%{transform:translate(6%,5%)}100%{transform:translate(0,0)}}
 @media(prefers-reduced-motion:reduce){#grain{animation:none}}
-html.intro-on header,html.intro-on .hcard,html.intro-on .hint,html.intro-on .mbar{opacity:0;visibility:hidden}
-html.intro-rev header,html.intro-rev .hcard,html.intro-rev .hint,html.intro-rev .mbar{transition:opacity 1s ease,visibility 0s}
-html.intro-rev .hcard{transition-delay:.15s}html.intro-rev header{transition-delay:.55s}html.intro-rev .hint,html.intro-rev .mbar{transition-delay:.9s}
+html.intro-on header,html.intro-on .hint,html.intro-on .mbar,html.intro-on .hcard>:not(.logo){opacity:0;visibility:hidden}
+html.intro-rev header,html.intro-rev .hint,html.intro-rev .mbar,html.intro-rev .hcard>:not(.logo){transition:opacity 1s ease,visibility 0s}
+html.intro-rev .hcard>.tag{transition-delay:.1s}html.intro-rev .hcard>.ctas{transition-delay:.35s}html.intro-rev header{transition-delay:.65s}html.intro-rev .hint,html.intro-rev .mbar{transition-delay:1s}
+html.intro-on .logo span,html.logo-done .logo span{animation:none!important;transform:none!important;opacity:1}
+html.intro-on .logo>.w,html.intro-on .logo>.pp{opacity:0}
+html.intro-w .logo>.w,html.intro-snip .logo>.pp{opacity:1}
+.logo .pt{display:inline-block;font-style:normal}
+/* вариант А: скобки сомкнуты как ножницы → щёлк → разъезжаются, открывая «hair design» */
+html.intro-on .logo .pt{clip-path:inset(0 50% 0 50%)}
+html.intro-on .logo .p::before{left:calc(50% - .2em)}html.intro-on .logo .p::after{right:calc(50% - .2em)}
+html.intro-snip .logo .pt{clip-path:inset(0 0 0 0);transition:clip-path .75s .32s cubic-bezier(.2,.8,.2,1)}
+html.intro-snip .logo .p::before{left:0;transition:left .75s .32s cubic-bezier(.2,.8,.2,1);animation:snipL .34s ease-in-out}
+html.intro-snip .logo .p::after{right:0;transition:right .75s .32s cubic-bezier(.2,.8,.2,1);animation:snipR .34s ease-in-out}
+@keyframes snipL{0%,100%{transform:none}35%{transform:rotate(-24deg)}70%{transform:rotate(6deg)}}
+@keyframes snipR{0%,100%{transform:none}35%{transform:rotate(24deg)}70%{transform:rotate(-6deg)}}
 </style>
 </head>
 <body>
-<div id="intro" hidden><canvas></canvas><div class="il">KORNI.TLV<small>hair design</small></div></div>
+<div id="intro" hidden><canvas></canvas><div class="il">KORNI.TLV</div></div>
 <script>
 /* заставка «Корень»: пучок волос влетает и выводит знак √ над логотипом, держится и осыпается */
 (function(){
@@ -361,7 +372,7 @@ html.intro-rev .hcard{transition-delay:.15s}html.intro-rev header{transition-del
         if(first){pa.moveTo(X,Y);first=false}else pa.lineTo(X,Y)}}
     for(const k in paths){const[c,a,lw]=k.split('|');cx.lineWidth=+lw;cx.strokeStyle=`rgba(${c},${a*(1-fade)})`;cx.stroke(paths[k])}
     if(t>.85&&!el.classList.contains('lg'))el.classList.add('lg');
-    if(t>REL+.62&&!el.classList.contains('out'))el.classList.add('out');
+    if(t>REL+.35&&!moved)moveLogo();
   }
   const T0=performance.now(),FZ=(q.match(/[?&]introt=([\d.]+)/)||[])[1];
   const SP=1.65; /* замедление всей заставки (1 — исходная скорость) */
@@ -369,11 +380,18 @@ html.intro-rev .hcard{transition-delay:.15s}html.intro-rev header{transition-del
   let lt=0,slowN=0,cut=0;
   function f(now){const t=FZ?+FZ/SP:(now-T0)/1000/SP;
     if(lt){const dt=now-lt;if(dt>26)slowN++;else slowN=Math.max(0,slowN-1);if(slowN>6&&cut<2){S.splice(0,S.length,...S.filter((_,i)=>i%2));STP+=3;slowN=0;cut++}}lt=now;
-    frame(t);if(FZ)return;if(t<END)requestAnimationFrame(f);else finish()}
+    frame(t);if(FZ||done)return;requestAnimationFrame(f)}
   /* конец: убираем заставку → пряди первого экрана падают занавесом → проявляются надписи и меню */
-  function finish(){el.remove();window.KORNI_DROP=performance.now();
-    setTimeout(()=>{HT.classList.add('intro-rev');HT.classList.remove('intro-on');HT.style.overflow=''},1500);
-    setTimeout(()=>HT.classList.remove('intro-rev'),3200)}
+  /* логотип заставки ровно переезжает на место логотипа первого экрана */
+  let moved=false,done=false;
+  function moveLogo(){moved=true;const hw=document.querySelector('.logo>.w');if(!hw){setTimeout(finish,400);return}
+    const a=tn.parentNode.getBoundingClientRect(),r1=rg.getBoundingClientRect(),r2=hw.getBoundingClientRect();
+    el.classList.add('mv');il.style.transform=`translate(${r2.left-r1.left+(parseFloat(il.style.getPropertyValue('--shx'))||0)}px,${r2.top-r1.top}px)`;setTimeout(finish,900)}
+  function finish(){if(done)return;done=true;HT.classList.add('intro-w');el.remove();
+    setTimeout(()=>HT.classList.add('intro-snip'),180);          /* щёлк ножницами */
+    setTimeout(()=>{window.KORNI_DROP=performance.now()},700);    /* занавес прядей */
+    setTimeout(()=>{HT.classList.add('intro-rev','logo-done');HT.classList.remove('intro-on','intro-w','intro-snip');HT.style.overflow=''},2300);
+    setTimeout(()=>HT.classList.remove('intro-rev'),4000)}
   Promise.race([document.fonts&&document.fonts.ready||Promise.resolve(),new Promise(r=>setTimeout(r,700))]).then(()=>requestAnimationFrame(f));
 })();
 </script>
@@ -414,7 +432,7 @@ html.intro-rev .hcard{transition-delay:.15s}html.intro-rev header{transition-del
 <section class="hero-wrap" id="top"><div class="hero" id="heroBox">
   <canvas id="hair" aria-hidden="true"></canvas>
   <div class="hcard">
-    <div class="logo" aria-label="KORNI.TLV hair design"><span class="w">KORNI.TLV</span><span class="pp"><span class="p">hair design</span></span></div>
+    <div class="logo" aria-label="KORNI.TLV hair design"><span class="w">KORNI.TLV</span><span class="pp"><span class="p"><i class="pt">hair design</i></span></span></div>
     <p class="tag" data-c="tagline"></p>
     <div class="ctas">
       <a class="btn solid js-tel" href="#"><svg><use href="#i-phone"/></svg><span data-t="call">Позвонить</span></a>
