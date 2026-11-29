@@ -480,7 +480,7 @@ const THEMES={
  hanukkah:{acc:['232,184,74'],mode:'tips',share:.18,fx:'glow',fxc:['255,214,120','255,186,72'],n:34},
  newyear:{acc:['226,236,245'],mode:'tips',share:.16,fx:'snow',fxc:['255,255,255','226,236,245'],n:70},
  valentine:{acc:['224,86,122'],mode:'tips',share:.16,fx:'hearts',fxc:['224,86,122','240,140,170'],n:16},
- march8:{acc:['242,210,60'],mode:'tips',share:.08,fx:'mimosa',fxc:['242,210,60','250,226,110'],n:44},
+ march8:{acc:['226,52,64','242,210,60'],mode:'tips',share:.12,fx:'mimosa',fxc:['226,52,64','226,52,64','210,30,60','236,80,90','242,210,60','250,226,110'],n:64},
  purim:{acc:['242,92,154','79,195,247','255,213,79','129,199,132'],mode:'tips',share:.28,fx:'confetti',fxc:['242,92,154','79,195,247','255,213,79','129,199,132','215,165,227'],n:56},
  pesach:{acc:['139,195,74'],mode:'roots',share:.2,fx:'motes',fxc:['176,220,120','139,195,74'],n:22},
  independence:{acc:['58,123,213','240,244,250'],mode:'tips',share:.22,fx:'stars',fxc:['58,123,213','240,244,250'],n:18},
@@ -535,7 +535,9 @@ function drawFx(tt,dt){const T0=THEMES[THEME];if(!T0||!fxp.length)return;
     switch(T0.fx){
      case 'glow':{const y=p.y0+Math.sin(tt*.5+p.ph)*6,r=1.4+p.r*1.8;const g=cx.createRadialGradient(p.x,y,0,p.x,y,r*7);g.addColorStop(0,`rgba(${p.c},${.75*tw})`);g.addColorStop(1,`rgba(${p.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(p.x,y,r*7,0,6.29);cx.fill();cx.fillStyle=`rgba(255,240,200,${.9*tw})`;cx.beginPath();cx.arc(p.x,y,r*.7,0,6.29);cx.fill();break}
      case 'snow':cx.fillStyle=`rgba(${p.c},${.35+.45*p.r})`;cx.beginPath();cx.arc(p.x,p.y,.8+p.r*2,0,6.29);cx.fill();break;
-     case 'mimosa':{const r=2+p.r*3;cx.fillStyle=`rgba(${p.c},.85)`;for(let k=0;k<5;k++){cx.beginPath();cx.arc(p.x+Math.cos(k*1.26+p.a)*r*.55,p.y+Math.sin(k*1.26+p.a)*r*.55,r*.45,0,6.29);cx.fill()}break}
+     case 'mimosa':{const red=+p.c.split(',')[1]<120;
+       if(red){const r=4+p.r*4.5;cx.translate(p.x,p.y);cx.rotate(p.a*.4);cx.fillStyle=`rgba(${p.c},.9)`;for(let k=0;k<5;k++){cx.beginPath();cx.ellipse(Math.cos(k*1.2566)*r*.55,Math.sin(k*1.2566)*r*.55,r*.55,r*.36,k*1.2566,0,6.29);cx.fill()}cx.fillStyle='rgba(250,214,90,.95)';cx.beginPath();cx.arc(0,0,r*.28,0,6.29);cx.fill()}
+       else{const r=2+p.r*3;cx.fillStyle=`rgba(${p.c},.85)`;for(let k=0;k<5;k++){cx.beginPath();cx.arc(p.x+Math.cos(k*1.26+p.a)*r*.55,p.y+Math.sin(k*1.26+p.a)*r*.55,r*.45,0,6.29);cx.fill()}}break}
      case 'confetti':cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=`rgba(${p.c},.85)`;cx.fillRect(-3,-1.5,6,3*Math.abs(Math.cos(p.a*1.7))+.6);break;
      case 'hearts':{const r=4+p.r*5;cx.translate(p.x,p.y);cx.fillStyle=`rgba(${p.c},${.35+.35*tw})`;cx.beginPath();cx.moveTo(0,r*.35);cx.bezierCurveTo(-r,-r*.4,-r*.5,-r*1.1,0,-r*.45);cx.bezierCurveTo(r*.5,-r*1.1,r,-r*.4,0,r*.35);cx.fill();break}
      case 'motes':cx.fillStyle=`rgba(${p.c},${.3+.4*tw})`;cx.beginPath();cx.ellipse(p.x,p.y,2.2+p.r*2,1.2+p.r,p.a,0,6.29);cx.fill();break;
