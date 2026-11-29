@@ -360,7 +360,8 @@ footer{padding:28px max(5vw,16px) 96px;align-items:center;border-top:1px solid v
     if(t>REL+.3&&!el.classList.contains('out'))el.classList.add('out');
     el.style.background=`rgba(26,15,0,${1-Math.min(1,Math.max(0,(t-REL-.35)/.75))})`}
   const T0=performance.now(),FZ=(q.match(/[?&]introt=([\d.]+)/)||[])[1];
-  function f(now){const t=FZ?+FZ:(now-T0)/1000;frame(t);if(FZ)return;if(t<END)requestAnimationFrame(f);else{el.remove();document.documentElement.style.overflow=''}}
+  const SP=1.65; /* замедление всей заставки (1 — исходная скорость) */
+  function f(now){const t=FZ?+FZ/SP:(now-T0)/1000/SP;frame(t);if(FZ)return;if(t<END)requestAnimationFrame(f);else{el.remove();document.documentElement.style.overflow=''}}
   (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>requestAnimationFrame(f));
 })();
 </script>
